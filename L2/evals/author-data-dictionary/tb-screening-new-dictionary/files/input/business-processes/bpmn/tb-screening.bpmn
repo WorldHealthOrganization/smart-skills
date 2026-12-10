@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fixture for smart-skills author-data-dictionary evals: a simplified TB screening workflow. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_TB_A" targetNamespace="http://smart.who.int/test/tb">
+  <bpmn:collaboration id="Collab_TB_A">
+    <bpmn:participant id="Participant_TB_A" name="TB screening" processRef="TB.A"/>
+  </bpmn:collaboration>
+  <bpmn:process id="TB.A" name="TB screening" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_TB_A">
+      <bpmn:lane id="Lane_HealthWorker" name="Health worker">
+        <bpmn:flowNodeRef>Start_TB_A</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB.A1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB.A2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB.A3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB.A4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Result</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Referred</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_NotReferred</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_TB_A" name="Client presents at facility"/>
+    <bpmn:userTask id="TB.A1" name="Register client"/>
+    <bpmn:userTask id="TB.A2" name="Record TB risk factors"/>
+    <bpmn:userTask id="TB.A3" name="Screen for TB symptoms"/>
+    <bpmn:exclusiveGateway id="Gw_Result" name="Screening result?"/>
+    <bpmn:userTask id="TB.A4" name="Refer for TB diagnostic evaluation"/>
+    <bpmn:endEvent id="End_Referred" name="Client referred"/>
+    <bpmn:endEvent id="End_NotReferred" name="Screen negative"/>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_TB_A" targetRef="TB.A1"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="TB.A1" targetRef="TB.A2"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="TB.A2" targetRef="TB.A3"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="TB.A3" targetRef="Gw_Result"/>
+    <bpmn:sequenceFlow id="F5" name="Screen positive" sourceRef="Gw_Result" targetRef="TB.A4"/>
+    <bpmn:sequenceFlow id="F6" name="Screen negative" sourceRef="Gw_Result" targetRef="End_NotReferred"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="TB.A4" targetRef="End_Referred"/>
+  </bpmn:process>
+</bpmn:definitions>

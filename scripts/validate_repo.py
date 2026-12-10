@@ -245,6 +245,50 @@ def main():
         elif v in disp.get("dispatch", {}) and skills[sid]["def"].get("dakComponent") != v:
             err(f"dak-component-dispatch {v}: skill '{sid}' declares dakComponent '{skills[sid]['def'].get('dakComponent')}'")
 
+    # ---- helper scripts named in metadata
+    for sid, s in skills.items():
+        for p in s["def"].get("scripts") or []:
+            if not (ROOT / p).exists():
+                err(f"{sid}: metadata.scripts names '{p}', which does not exist")
+
+    # ---- test cases (<Layer>/evals/<skill-id>/<case>/, skill-creator / `claude plugin eval` layout)
+    cases_per_skill = {}
+    for layer in LAYERS:
+        for skill_dir in sorted((ROOT / layer / "evals").glob("*/")):
+            sid = skill_dir.name
+            if sid not in skills:
+                err(f"{skill_dir.relative_to(ROOT)}: no skill named '{sid}'")
+            for case in sorted(p for p in skill_dir.iterdir() if p.is_dir()):
+                rel = case.relative_to(ROOT)
+                cases_per_skill[sid] = cases_per_skill.get(sid, 0) + 1
+                if not re.fullmatch(r"[a-z][a-z0-9-]*", case.name) or case.name in ("results", "mocks", "node_modules", "files", "true", "false", "null"):
+                    err(f"{rel}: case name must be lowercase-with-hyphens and not a reserved name")
+                prompt = case / "prompt.md"
+                if not prompt.exists() or not re.match(r"^---\n.*?\n---\n\s*\S", prompt.read_text(), re.S):
+                    err(f"{rel}: prompt.md must start with a settings block followed by the prompt")
+                cy = case / "case.yaml"
+                if not cy.exists():
+                    err(f"{rel}: missing case.yaml")
+                else:
+                    text, c = cy.read_text(), load_yaml(cy) or {}
+                    if not re.search(r'^schema_version:\s*["\']', text, re.M):
+                        err(f"{rel}/case.yaml: schema_version must be a quoted string")
+                    if c.get("name") != case.name:
+                        err(f"{rel}/case.yaml: name '{c.get('name')}' != folder name '{case.name}'")
+                    if (case / "files").is_dir():
+                        script = ((c.get("context") or {}).get("scaffold_script"))
+                        if not script or not (case / script).exists():
+                            err(f"{rel}: has files/ but case.yaml context.scaffold_script does not name an existing script")
+                graders = sorted((case / "graders").glob("*.md")) if (case / "graders").is_dir() else []
+                if not graders:
+                    err(f"{rel}: needs at least one grader in graders/")
+                for g in graders:
+                    if not re.match(r"^---\n(?=.*^type:)(?=.*^weight:).*?\n---\n\s*\S", g.read_text(), re.S | re.M):
+                        err(f"{g.relative_to(ROOT)}: grader needs a header block with type and weight, then a statement")
+    for sid, s in skills.items():
+        if s["def"].get("status") in ("draft", "stable") and not cases_per_skill.get(sid):
+            err(f"{sid}: status '{s['def']['status']}' needs at least one test case under {s['layer']}/evals/{sid}/")
+
     # ---- SOP coverage
     refs = [(r["file"], r["section"]) for s in skills.values() for r in s["def"]["sopRefs"]]
     for f, sec in REQUIRED_SOP:

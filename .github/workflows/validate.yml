@@ -1,0 +1,25 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+      - name: Validate skills, contracts and process map
+        # Checks against WorldHealthOrganization/smart-base main; files that are not there
+        # yet (until smart-base#340 merges) are warnings, not failures.
+        run: python scripts/validate_repo.py
+      - name: Self-test the data dictionary helper
+        run: python L2/scripts/data_dictionary.py selftest

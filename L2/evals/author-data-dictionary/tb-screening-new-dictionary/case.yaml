@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: tb-screening-new-dictionary
+expected_outcome: |
+  A WHO v2.1-format workbook at input/dictionary/ with a TB.A process tab (plus Common and
+  Configuration) whose rows use the BPMN activity ids TB.A1-TB.A4, covering client ID, date of
+  birth, sex, HIV status, household contact, the W4SS symptoms as a list, screening date,
+  screening result, referral date and referral facility. The display-only coloured banner is left
+  out with a reason, terminology columns are blank, and data_dictionary.py check passes.
+  result.json follows the output contract.
+context:
+  scaffold_script: place-files.sh

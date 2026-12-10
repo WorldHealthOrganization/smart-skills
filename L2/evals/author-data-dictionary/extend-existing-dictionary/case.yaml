@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: extend-existing-dictionary
+expected_outcome: |
+  The existing workbook is edited in place. The nine original rows (TB.A1.DE.1-5,
+  TB.A2.DE.1-4) are unchanged. Two new elements are added on the TB.A.Screening tab under
+  activity TB.A2 with IDs continuing from TB.A2.DE.5: the date of the most recent HIV test
+  (Date, conditional on HIV status being known) and current ART status (conditional on HIV
+  positive). check passes; result.json follows the output contract.
+context:
+  scaffold_script: place-files.sh

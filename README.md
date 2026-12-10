@@ -41,8 +41,13 @@ The layout follows smart-base's layer/package convention, so its skill installer
 schemas/common/                                   shared definitions, copied inline into each contract
 process/process-map.yaml                          BPMN task → skills → artifact types
 process/dak-component-dispatch.yaml               dakComponent value → skill
+<Layer>/scripts/                                  helper scripts a skill runs (listed in its metadata.scripts)
+<Layer>/evals/<skill-id>/<case>/                  test cases for a skill (prompt.md, case.yaml, graders/, files/)
 scripts/validate_repo.py                          repository checks
+.github/workflows/validate.yml                    runs the checks on every push and pull request
 ```
+
+Skill files are edited by hand. Each starts as a `stub` and becomes `draft` once its procedure and test cases are written.
 
 Each skill file starts with frontmatter like this:
 
@@ -138,9 +143,12 @@ Content review/approval, project management and L1 review are out of scope for t
 ## Validating
 
 ```bash
-pip install pyyaml jsonschema
+pip install -r scripts/requirements.txt
 python scripts/validate_repo.py
+python L2/scripts/data_dictionary.py selftest
 ```
+
+GitHub Actions runs these three commands on every push and pull request (`.github/workflows/validate.yml`).
 
 The script checks:
 - the frontmatter (valid YAML with the required `metadata`) and the package manifests;
@@ -148,6 +156,7 @@ The script checks:
 - that every input a skill consumes is produced upstream or is an external type;
 - that process-map entries agree with each skill's `metadata.namedBy`;
 - that every starter-kit SOP section is covered;
+- that every path in `metadata.scripts` exists, every test case is well formed, and every `draft` or `stable` skill has at least one test case;
 - **against smart-base**: that BPMN task IDs exist, that every `dakComponent` value is dispatched, and that L2 outputs are valid against the upstream `l2-dak-authoring` output contract.
 
 Use `--offline` to skip the smart-base checks, `--smart-base PATH` to use a local checkout, and `--strict` to fail on warnings.
@@ -157,7 +166,7 @@ Use `--offline` to skip the smart-base checks, `--smart-base PATH` to use a loca
 1. Read the SOP section(s) under **Sources** in the skill file.
 2. Replace `## Steps` with the procedure, written for an agent: explain why each step matters, and name the tools (SUSHI, IG Publisher, smart-base extractors).
 3. Keep the input and output contracts as they are, or change them along with every skill that consumes the same artifact type.
-4. Add test cases under an `evals/` folder next to the skill, then set `metadata.status` to `draft` in its frontmatter.
+4. Add test cases under `<Layer>/evals/<skill-id>/`, then set `metadata.status` to `draft` in its frontmatter. [`author-data-dictionary`](L2/skills/smart-l2-components/author-data-dictionary.md), with its helper [`L2/scripts/data_dictionary.py`](L2/scripts/data_dictionary.py) and [test cases](L2/evals/author-data-dictionary/), is the worked example.
 
 ## Upstream
 

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: no-business-processes
+expected_outcome: |
+  The run does not produce a data dictionary with invented activity IDs. It explains that the
+  business processes (component 4) must be authored first because every data element is tied to
+  a BPMN activity ID, and result.json has status "draft" with an error-severity validation issue
+  saying so. It may offer a non-binding list of candidate data elements, clearly labelled as not
+  a dictionary.
+context:
+  scaffold_script: place-files.sh
