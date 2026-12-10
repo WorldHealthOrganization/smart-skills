@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/WorldHealthOrganization/smart-skills/L3/schemas/skills/author-examples/input.schema.json",
   "title": "Author example instances — input",
-  "description": "Input contract for the author-examples skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "description": "Input contract for the author-examples skill. Properties named after artifact types in process/process-map.yaml (consumes).",
   "type": "object",
   "required": [
     "l3Profiles"

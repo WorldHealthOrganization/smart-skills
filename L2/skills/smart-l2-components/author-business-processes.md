@@ -4,6 +4,28 @@ description: >
   Draw the overview of key business processes and one BPMN 2.0 workflow per process, with annotations, generic enough to hold across settings. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/author-business-processes/input.schema.json
 output: L2/schemas/skills/author-business-processes/output.schema.json
+metadata:
+  title: Author generic business processes and workflows (DAK component 4)
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: business-processes
+  sgauthoringCode: SGAuthoring.Skills.AuthorBusinessProcesses
+  sgauthoringProposed: false
+  dakLogicalModel: BusinessProcessWorkflow
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_Bpmn}
+  - {process: Process_L2ComponentEditReview, bpmn: smart-base/L2/collab/processes/l2-component-edit-review.bpmn, task: Task_Edit}
+  dependsOn: [bpmn-authoring, l2-component-edit-review]
+  consumes: [l2.personas, l2.user-scenarios]
+  consumesOptional: [l1.guidelines, l2.dependencies]
+  produces: [l2.business-processes]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.4 Identify key business processes}
+  - {file: l2_dak_authoring.md, section: 2.1.5.1 Draft generic business process workflow}
+  - {file: l2_templates.md, section: BPMN tooling}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-business-processes

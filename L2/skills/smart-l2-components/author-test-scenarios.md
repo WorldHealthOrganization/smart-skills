@@ -4,6 +4,25 @@ description: >
   Write high-level test scenarios, with test data or test-data descriptors, that check a system behaves as the DAK's artifacts say. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/author-test-scenarios/input.schema.json
 output: L2/schemas/skills/author-test-scenarios/output.schema.json
+metadata:
+  title: Author test scenarios (DAK component 9b)
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorTestScenarios
+  sgauthoringProposed: true
+  dakLogicalModel: TestScenario
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: null}
+  dependsOn: []
+  consumes: [l2.personas, l2.functional-requirements, l2.decision-logic]
+  consumesOptional: [l2.business-processes, l2.indicators, l2.scheduling-logic]
+  produces: [l2.test-scenarios]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 'DAK components, 9. Test scenarios'}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-test-scenarios

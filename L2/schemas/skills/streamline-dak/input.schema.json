@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/WorldHealthOrganization/smart-skills/L2/schemas/skills/streamline-dak/input.schema.json",
   "title": "Streamline the DAK across components — input",
-  "description": "Input contract for the streamline-dak skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "description": "Input contract for the streamline-dak skill. Properties named after artifact types in process/process-map.yaml (consumes).",
   "type": "object",
   "required": [
     "l2Personas",

@@ -4,6 +4,26 @@ description: >
   Create workflow PlanDefinitions for the business processes, and recommendation and strategy PlanDefinitions and ActivityDefinitions for the decision tables. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-plan-definitions/input.schema.json
 output: L3/schemas/skills/author-plan-definitions/output.schema.json
+metadata:
+  title: Author plan definitions (processes and decision tables)
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorPlanDefinitions
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l2.business-processes, l2.decision-logic, l3.cql, l3.actor-definitions]
+  consumesOptional: [commons.business-processes, l2.scheduling-logic, l3.dependencies]
+  produces: [l3.plan-definitions]
+  sopRefs:
+  - {file: l3_processes.md, section: Processes}
+  - {file: l3_decisiontables.md, section: Decision Tables}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-plan-definitions

@@ -24,8 +24,8 @@ smart-base  L3/collab/processes/dak-l3-ig.bpmn          (Process_DakL3Ig)
                      ─────────────────────────────────────────────────►  smart-skills  QA/run-qa-checks, validate-*
 ```
 
-- [`process/process-map.json`](process/process-map.json) lists every BPMN task with the smart-base skills it names, the smart-skills skills it uses, and the artifact types it consumes and produces.
-- [`process/dak-component-dispatch.json`](process/dak-component-dispatch.json) maps each value of smart-base `l2-dak-authoring`'s `dakComponent` input to the skill here that authors it.
+- [`process/process-map.yaml`](process/process-map.yaml) lists every BPMN task with the smart-base skills it names, the smart-skills skills it uses, and the artifact types it consumes and produces.
+- [`process/dak-component-dispatch.yaml`](process/dak-component-dispatch.yaml) maps each value of smart-base `l2-dak-authoring`'s `dakComponent` input to the skill here that authors it.
 
 The skill content is based on the SOPs in [WorldHealthOrganization/smart-ig-starter-kit](https://github.com/WorldHealthOrganization/smart-ig-starter-kit): `l2_dak_authoring.md` for L2, and the `l3_*.md` pages (Inputs / Outputs / Activities / Definition of Done) for L3. Every skill links to the SOP section it implements.
 
@@ -34,15 +34,45 @@ The skill content is based on the SOPs in [WorldHealthOrganization/smart-ig-star
 The layout follows smart-base's layer/package convention, so its skill installer can pick these packages up:
 
 ```
-<Layer>/skills/<package>/<skill-id>.md            the skill (frontmatter: name, description, input, output)
+<Layer>/skills/<package>/<skill-id>.md            the skill, with all its metadata in YAML frontmatter
 <Layer>/skills/<package>/package-manifest.json    the package's skill list
-<Layer>/skills/skill-definitions/<skill-id>.json  metadata: BPMN tasks, SGAuthoring code, SOP refs, consumes/produces
 <Layer>/schemas/skills/<skill-id>/input.schema.json
 <Layer>/schemas/skills/<skill-id>/output.schema.json
 schemas/common/                                   shared definitions, copied inline into each contract
-process/                                          process map and dakComponent dispatch
+process/process-map.yaml                          BPMN task → skills → artifact types
+process/dak-component-dispatch.yaml               dakComponent value → skill
 scripts/validate_repo.py                          repository checks
 ```
+
+Each skill file starts with frontmatter like this:
+
+```yaml
+---
+name: author-data-dictionary
+description: >
+  Define the data elements needed at each workflow activity, …
+input: L2/schemas/skills/author-data-dictionary/input.schema.json
+output: L2/schemas/skills/author-data-dictionary/output.schema.json
+metadata:
+  layer: L2
+  package: smart-l2-components
+  status: stub                     # stub → draft → stable
+  dakComponent: data-dictionary
+  sgauthoringCode: SGAuthoring.Skills.AuthorDataDictionary
+  namedBy:                         # the smart-base BPMN tasks that call this skill
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_DataDict}
+  dependsOn: [l2-dak-authoring, l2-component-edit-review]   # smart-base skills
+  consumes: [l2.business-processes]
+  consumesOptional: [l1.guidelines, l2.dependencies, commons.element-definitions]
+  produces: [l2.data-dictionary]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.5.2 Define the core data elements}
+---
+```
+
+The top-level keys (`name`, `description`, `input`, `output`) are the ones smart-base's skill files use. Everything specific to this repo sits under `metadata:`. SOP files are in [`smart-ig-starter-kit/input/pagecontent/`](https://github.com/WorldHealthOrganization/smart-ig-starter-kit/tree/main/input/pagecontent).
+
+**Which files are YAML and which are JSON.** Everything written by hand is YAML: skill frontmatter and the two process files. The input/output contracts, `schemas/common` and `package-manifest.json` stay JSON, because those are the formats smart-base's skill installer and contract checks read.
 
 ## Skills
 
@@ -108,15 +138,15 @@ Content review/approval, project management and L1 review are out of scope for t
 ## Validating
 
 ```bash
-pip install jsonschema
+pip install pyyaml jsonschema
 python scripts/validate_repo.py
 ```
 
 The script checks:
-- the frontmatter, manifests and skill definitions;
+- the frontmatter (valid YAML with the required `metadata`) and the package manifests;
 - that every schema is valid draft-07 and its inline copies match `schemas/common`;
 - that every input a skill consumes is produced upstream or is an external type;
-- that process-map entries agree with the skill definitions;
+- that process-map entries agree with each skill's `metadata.namedBy`;
 - that every starter-kit SOP section is covered;
 - **against smart-base**: that BPMN task IDs exist, that every `dakComponent` value is dispatched, and that L2 outputs are valid against the upstream `l2-dak-authoring` output contract.
 
@@ -127,7 +157,7 @@ Use `--offline` to skip the smart-base checks, `--smart-base PATH` to use a loca
 1. Read the SOP section(s) under **Sources** in the skill file.
 2. Replace `## Steps` with the procedure, written for an agent: explain why each step matters, and name the tools (SUSHI, IG Publisher, smart-base extractors).
 3. Keep the input and output contracts as they are, or change them along with every skill that consumes the same artifact type.
-4. Add test cases under an `evals/` folder next to the skill, then set `status` to `draft` in its skill definition.
+4. Add test cases under an `evals/` folder next to the skill, then set `metadata.status` to `draft` in its frontmatter.
 
 ## Upstream
 

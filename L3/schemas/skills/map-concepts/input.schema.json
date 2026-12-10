@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/WorldHealthOrganization/smart-skills/L3/schemas/skills/map-concepts/input.schema.json",
   "title": "Map concepts to Commons and standard terminologies — input",
-  "description": "Input contract for the map-concepts skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "description": "Input contract for the map-concepts skill. Properties named after artifact types in process/process-map.yaml (consumes).",
   "type": "object",
   "required": [
     "l2DataDictionary"

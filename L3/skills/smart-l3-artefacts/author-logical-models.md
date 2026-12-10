@@ -4,6 +4,25 @@ description: >
   Turn each page of the L2 data dictionary into a FHIR logical model (StructureDefinition, kind=logical), with value-set bindings and mappings to semantic references. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-logical-models/input.schema.json
 output: L3/schemas/skills/author-logical-models/output.schema.json
+metadata:
+  title: Author logical models
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorLogicalModels
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l2.data-dictionary, ig.repository]
+  consumesOptional: [commons.element-definitions, l3.dependencies]
+  produces: [l3.logical-models]
+  sopRefs:
+  - {file: l3_logicalmodels.md, section: Logical Models}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-logical-models

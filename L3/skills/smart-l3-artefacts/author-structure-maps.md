@@ -4,6 +4,25 @@ description: >
   Write StructureMaps that extract FHIR resources from QuestionnaireResponses or logical-model instances, with a test bundle. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-structure-maps/input.schema.json
 output: L3/schemas/skills/author-structure-maps/output.schema.json
+metadata:
+  title: Author structure maps
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorStructureMaps
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l3.logical-models, l3.profiles]
+  consumesOptional: [l3.questionnaires, l3.dependencies]
+  produces: [l3.structure-maps]
+  sopRefs:
+  - {file: l3_structuremaps.md, section: Structure Maps}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-structure-maps

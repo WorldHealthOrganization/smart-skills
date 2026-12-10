@@ -4,6 +4,26 @@ description: >
   Check every L3 resource against the CRMI, CPG, SDC and CQFM profiles its SOP requires. Use it when checking DAK or IG content before review, assembly or publication. WHO SMART Guidelines; stub, its steps are TODO.
 input: QA/schemas/skills/validate-artifact-conformance/input.schema.json
 output: QA/schemas/skills/validate-artifact-conformance/output.schema.json
+metadata:
+  title: Validate artifact conformance
+  layer: QA
+  package: smart-qa
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.ValidateArtifactConformance
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: CallActivity_L3Fhir}
+  dependsOn: [l3-fhir-authoring]
+  consumes: [ig.repository]
+  consumesOptional: [qa.ig-qa-report]
+  produces: [qa.conformance-report]
+  sopRefs:
+  - {file: validating_ig.md, section: Verify conformance with QA rules}
+  - {file: checklist.md, section: L3 checklist}
+  tags: [smart-guidelines, qa, qa]
+  lifecycleStages: [validate]
 ---
 
 # validate-artifact-conformance

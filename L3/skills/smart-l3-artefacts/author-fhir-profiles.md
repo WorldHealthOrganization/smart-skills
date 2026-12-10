@@ -4,6 +4,25 @@ description: >
   Create the profiles, extensions and constraints needed so that every data element that is exchanged, or used in a decision, workflow or indicator, maps onto base FHIR resources. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-fhir-profiles/input.schema.json
 output: L3/schemas/skills/author-fhir-profiles/output.schema.json
+metadata:
+  title: Author FHIR profiles and extensions
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorFHIRProfiles
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l3.logical-models, ig.repository]
+  consumesOptional: [commons.profiles, l3.valuesets, l3.dependencies]
+  produces: [l3.profiles]
+  sopRefs:
+  - {file: l3_profiles.md, section: Profiles}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-fhir-profiles

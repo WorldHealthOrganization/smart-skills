@@ -4,6 +4,26 @@ description: >
   Run the executable artifacts: $extract on Questionnaires and StructureMaps, CQL test cases, $apply on PlanDefinitions and $evaluate-measure on Measures, and compare each result with what is expected. Use it when checking DAK or IG content before review, assembly or publication. WHO SMART Guidelines; stub, its steps are TODO.
 input: QA/schemas/skills/validate-l3-functionality/input.schema.json
 output: QA/schemas/skills/validate-l3-functionality/output.schema.json
+metadata:
+  title: Validate L3 functionality
+  layer: QA
+  package: smart-qa
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.ValidateL3Functionality
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: CallActivity_L3Fhir}
+  dependsOn: [l3-fhir-authoring]
+  consumes: [l3.test-cases, ig.repository]
+  consumesOptional: [l3.structure-maps, l3.measures, l3.plan-definitions, l3.cql]
+  produces: [qa.functionality-report]
+  sopRefs:
+  - {file: validating_ig.md, section: Validating L3 artifact functionality}
+  - {file: l3_testing.md, section: Testing}
+  tags: [smart-guidelines, qa, qa]
+  lifecycleStages: [validate]
 ---
 
 # validate-l3-functionality

@@ -4,6 +4,27 @@ description: >
   Map DAK concepts to the WHO Commons dictionary, ICD-11, SNOMED CT and LOINC, and propose new Commons concepts. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/map-concepts/input.schema.json
 output: L3/schemas/skills/map-concepts/output.schema.json
+metadata:
+  title: Map concepts to Commons and standard terminologies
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.MapConcepts
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_Terminology}
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [terminology-management, l2-component-edit-review]
+  consumes: [l2.data-dictionary]
+  consumesOptional: [terminology.service, commons.element-definitions, l3.dependencies]
+  produces: [l3.concept-mappings]
+  sopRefs:
+  - {file: semanticreferences.md, section: Semantic references}
+  - {file: l3_conceptmaps.md, section: 'Inputs: terminology mappings'}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # map-concepts

@@ -4,6 +4,26 @@ description: >
   Run SUSHI and the IG Publisher, read qa.html / qa.json, and sort the errors and warnings by owning skill. Use it when checking DAK or IG content before review, assembly or publication. WHO SMART Guidelines; stub, its steps are TODO.
 input: QA/schemas/skills/run-qa-checks/input.schema.json
 output: QA/schemas/skills/run-qa-checks/output.schema.json
+metadata:
+  title: Run IG Publisher QA checks
+  layer: QA
+  package: smart-qa
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.RunQAChecks
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: CallActivity_L3Fhir}
+  dependsOn: [l3-fhir-authoring]
+  consumes: [ig.repository]
+  consumesOptional: []
+  produces: [qa.ig-qa-report]
+  sopRefs:
+  - {file: qa_check.md, section: QA check}
+  - {file: validating_ig.md, section: Verify conformance with QA rules}
+  tags: [smart-guidelines, qa, qa]
+  lifecycleStages: [validate]
 ---
 
 # run-qa-checks

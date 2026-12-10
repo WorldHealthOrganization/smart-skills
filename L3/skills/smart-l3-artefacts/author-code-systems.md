@@ -4,6 +4,25 @@ description: >
   Create the DAK's local CodeSystems (concepts with no external code) from the data dictionary and decision tables. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-code-systems/input.schema.json
 output: L3/schemas/skills/author-code-systems/output.schema.json
+metadata:
+  title: Author code systems
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorCodeSystems
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l2.data-dictionary]
+  consumesOptional: [l2.decision-logic, l2.scheduling-logic, commons.valuesets, l3.dependencies]
+  produces: [l3.codesystems]
+  sopRefs:
+  - {file: l3_codesystems.md, section: CodeSystems}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-code-systems

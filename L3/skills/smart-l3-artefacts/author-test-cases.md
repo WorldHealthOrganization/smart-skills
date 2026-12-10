@@ -4,6 +4,25 @@ description: >
   Create TestPlans, TestScripts and test data that check the decision logic, the measures and the CQL against expected results. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-test-cases/input.schema.json
 output: L3/schemas/skills/author-test-cases/output.schema.json
+metadata:
+  title: Author test cases
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorTestCases
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l3.cql, l3.plan-definitions]
+  consumesOptional: [l2.test-scenarios, l3.measures, l3.examples, l3.dependencies]
+  produces: [l3.test-cases]
+  sopRefs:
+  - {file: l3_testing.md, section: Testing}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-test-cases

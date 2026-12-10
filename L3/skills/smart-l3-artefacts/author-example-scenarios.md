@@ -4,6 +4,25 @@ description: >
   Turn each L2 user scenario into one or more FHIR ExampleScenarios that reference the example instances. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-example-scenarios/input.schema.json
 output: L3/schemas/skills/author-example-scenarios/output.schema.json
+metadata:
+  title: Author example scenarios
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorExampleScenarios
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l2.user-scenarios, l3.actor-definitions]
+  consumesOptional: [l3.examples, l3.plan-definitions, l3.questionnaires, l3.measures, l3.dependencies]
+  produces: [l3.example-scenarios]
+  sopRefs:
+  - {file: l3_scenarios.md, section: Scenarios}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-example-scenarios

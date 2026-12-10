@@ -4,6 +4,25 @@ description: >
   Create conformant example instances (Patient, Observation, …) for every definitional artifact, so the specification can be checked with the available tools. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-examples/input.schema.json
 output: L3/schemas/skills/author-examples/output.schema.json
+metadata:
+  title: Author example instances
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorExamples
+  sgauthoringProposed: true
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l3.profiles]
+  consumesOptional: [l3.example-scenarios, l3.logical-models, l3.questionnaires, l3.dependencies]
+  produces: [l3.examples]
+  sopRefs:
+  - {file: l3_examples.md, section: Examples}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-examples

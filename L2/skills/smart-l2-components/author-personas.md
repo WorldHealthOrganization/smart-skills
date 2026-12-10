@@ -4,6 +4,26 @@ description: >
   Define the human and system actors who use the digital system or take part in the care pathway, with their description, competencies and the essential interventions they perform. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/author-personas/input.schema.json
 output: L2/schemas/skills/author-personas/output.schema.json
+metadata:
+  title: Author generic personas (DAK component 2)
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: personas
+  sgauthoringCode: SGAuthoring.Skills.AuthorPersonas
+  sgauthoringProposed: false
+  dakLogicalModel: GenericPersona
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_Personas}
+  - {process: Process_L2ComponentEditReview, bpmn: smart-base/L2/collab/processes/l2-component-edit-review.bpmn, task: Task_Edit}
+  dependsOn: [l2-dak-authoring, l2-component-edit-review]
+  consumes: [l1.guidelines, l2.health-interventions]
+  consumesOptional: [commons.personas, l2.dependencies]
+  produces: [l2.personas]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.2 Identify generic personas}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-personas

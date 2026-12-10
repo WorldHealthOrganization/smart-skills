@@ -4,6 +4,26 @@ description: >
   Write illustrative narratives of how the personas interact with the system and with each other in typical (and some intricate) situations. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/author-user-scenarios/input.schema.json
 output: L2/schemas/skills/author-user-scenarios/output.schema.json
+metadata:
+  title: Author user scenarios (DAK component 3)
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: user-scenarios
+  sgauthoringCode: SGAuthoring.Skills.AuthorUserScenarios
+  sgauthoringProposed: false
+  dakLogicalModel: UserScenario
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_Personas}
+  - {process: Process_L2ComponentEditReview, bpmn: smart-base/L2/collab/processes/l2-component-edit-review.bpmn, task: Task_Edit}
+  dependsOn: [l2-dak-authoring, l2-component-edit-review]
+  consumes: [l2.personas, l1.guidelines]
+  consumesOptional: [l2.business-processes]
+  produces: [l2.user-scenarios]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.3 Identify user scenarios}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-user-scenarios

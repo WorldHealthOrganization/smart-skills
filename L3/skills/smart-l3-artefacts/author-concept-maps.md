@@ -4,6 +4,25 @@ description: >
   Create one ConceptMap per target code system named in the data dictionary's terminology mappings. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-concept-maps/input.schema.json
 output: L3/schemas/skills/author-concept-maps/output.schema.json
+metadata:
+  title: Author concept maps
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorConceptMaps
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l2.data-dictionary, l3.codesystems]
+  consumesOptional: [l3.concept-mappings, l3.dependencies]
+  produces: [l3.conceptmaps]
+  sopRefs:
+  - {file: l3_conceptmaps.md, section: Concept Maps}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-concept-maps

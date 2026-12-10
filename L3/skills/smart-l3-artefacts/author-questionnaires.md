@@ -4,6 +4,25 @@ description: >
   Create the data-capture Questionnaires from the logical models and their value sets, with example QuestionnaireResponses. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-questionnaires/input.schema.json
 output: L3/schemas/skills/author-questionnaires/output.schema.json
+metadata:
+  title: Author questionnaires
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorQuestionnaires
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l3.logical-models, l3.valuesets]
+  consumesOptional: [l3.structure-maps, l3.dependencies]
+  produces: [l3.questionnaires]
+  sopRefs:
+  - {file: l3_forms.md, section: Forms}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-questionnaires

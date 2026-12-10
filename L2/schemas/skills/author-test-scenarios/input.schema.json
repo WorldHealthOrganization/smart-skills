@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/WorldHealthOrganization/smart-skills/L2/schemas/skills/author-test-scenarios/input.schema.json",
   "title": "Author test scenarios (DAK component 9b) — input",
-  "description": "Input contract for the author-test-scenarios skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "description": "Input contract for the author-test-scenarios skill. Properties named after artifact types in process/process-map.yaml (consumes).",
   "type": "object",
   "required": [
     "l2Personas",

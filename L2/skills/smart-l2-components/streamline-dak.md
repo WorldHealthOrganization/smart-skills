@@ -4,6 +4,25 @@ description: >
   Run the cross-component checks in SOP 2.1.6 and propose refactorings: consistent personas, scenario/workflow alignment, repeated activities, duplicate data elements, tables that can be condensed, indicator inputs that are missing, and requirements that aren't linked. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/streamline-dak/input.schema.json
 output: L2/schemas/skills/streamline-dak/output.schema.json
+metadata:
+  title: Streamline the DAK across components
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.ValidateDAKContent
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_AssembleDak}
+  dependsOn: [content-validate]
+  consumes: [l2.personas, l2.user-scenarios, l2.business-processes, l2.data-dictionary, l2.decision-logic, l2.indicators, l2.functional-requirements]
+  consumesOptional: [l2.scheduling-logic, l2.non-functional-requirements, l2.health-interventions, l2.test-scenarios]
+  produces: [l2.streamline-report]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.6 Streamline the content}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # streamline-dak

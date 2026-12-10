@@ -4,6 +4,27 @@ description: >
   Turn the L1 decision rules into DMN decision tables with inputs, outputs, triggers and annotations. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/author-decision-logic/input.schema.json
 output: L2/schemas/skills/author-decision-logic/output.schema.json
+metadata:
+  title: Author decision-support logic (DAK component 6)
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: decision-logic
+  sgauthoringCode: SGAuthoring.Skills.AuthorDecisionLogic
+  sgauthoringProposed: false
+  dakLogicalModel: DecisionSupportLogic
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_Dmn}
+  - {process: Process_L2ComponentEditReview, bpmn: smart-base/L2/collab/processes/l2-component-edit-review.bpmn, task: Task_Edit}
+  dependsOn: [dmn-authoring, l2-component-edit-review]
+  consumes: [l2.business-processes, l2.data-dictionary, l1.guidelines]
+  consumesOptional: [l1.kg]
+  produces: [l2.decision-logic]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.5.3 Develop the decision-support logic}
+  - {file: l2_templates.md, section: Decision-support logic template}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-decision-logic

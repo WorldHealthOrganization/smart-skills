@@ -4,6 +4,25 @@ description: >
   Compile the health interventions, the recommendations and the digital health interventions the DAK covers, each traced back to its L1 source. This sets the DAK's scope. Use it when authoring or revising this DAK component, or when smart-base `l2-dak-authoring` is run for it. WHO SMART Guidelines; stub, its steps are TODO.
 input: L2/schemas/skills/author-health-interventions/input.schema.json
 output: L2/schemas/skills/author-health-interventions/output.schema.json
+metadata:
+  title: Author health interventions and recommendations (DAK component 1)
+  layer: L2
+  package: smart-l2-components
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorHealthInterventions
+  sgauthoringProposed: true
+  dakLogicalModel: HealthInterventions
+  namedBy:
+  - {process: Process_L2Dak, bpmn: smart-base/L2/collab/processes/l2-dak-authoring.bpmn, task: Task_L1Library}
+  dependsOn: [dak-l1-library]
+  consumes: [l1.guidelines, ref.uhc-interventions, ref.dhi-classification]
+  consumesOptional: [l1.kg]
+  produces: [l2.health-interventions]
+  sopRefs:
+  - {file: l2_dak_authoring.md, section: 2.1.1 Identify health interventions and recommendations}
+  tags: [smart-guidelines, l2, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-health-interventions

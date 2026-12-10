@@ -4,6 +4,25 @@ description: >
   Create an ActorDefinition for each DAK persona, reusing Commons personas, and a narrative page listing them. Use it when turning L2 DAK content into these L3 FHIR artefacts (dak-l3-ig.bpmn, Task_MapL2). WHO SMART Guidelines; stub, its steps are TODO.
 input: L3/schemas/skills/author-actor-definitions/input.schema.json
 output: L3/schemas/skills/author-actor-definitions/output.schema.json
+metadata:
+  title: Author actor definitions
+  layer: L3
+  package: smart-l3-artefacts
+  status: stub
+  dakComponent: null
+  sgauthoringCode: SGAuthoring.Skills.AuthorActorDefinitions
+  sgauthoringProposed: false
+  dakLogicalModel: null
+  namedBy:
+  - {process: Process_DakL3Ig, bpmn: smart-base/L3/collab/processes/dak-l3-ig.bpmn, task: Task_MapL2}
+  dependsOn: [l3-fhir-authoring, l2-dak-authoring]
+  consumes: [l2.personas]
+  consumesOptional: [commons.personas, l3.dependencies]
+  produces: [l3.actor-definitions]
+  sopRefs:
+  - {file: l3_personas.md, section: Personas}
+  tags: [smart-guidelines, l3, authoring]
+  lifecycleStages: [author]
 ---
 
 # author-actor-definitions

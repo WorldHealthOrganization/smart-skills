@@ -14,6 +14,11 @@ WorldHealthOrganization/smart-base. Until they are on its main branch
 import argparse, json, re, sys, urllib.error, urllib.request
 from pathlib import Path
 
+try:
+    import yaml
+except ImportError:
+    sys.exit("python package 'pyyaml' is required: pip install pyyaml jsonschema")
+
 ROOT = Path(__file__).resolve().parent.parent
 LAYERS = ("L2", "L3", "QA")
 UPSTREAM_RAW = "https://raw.githubusercontent.com/WorldHealthOrganization/smart-base/main/"
@@ -40,18 +45,22 @@ def load_json(p):
         return None
 
 def frontmatter(p):
-    text = p.read_text()
-    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    m = re.match(r"^---\n(.*?)\n---\n", p.read_text(), re.S)
     if not m:
         return None
-    fm, key = {}, None
-    for line in m.group(1).splitlines():
-        if re.match(r"^\w[\w-]*:", line):
-            key, _, val = line.partition(":")
-            fm[key.strip()] = val.strip()
-        elif key and line.startswith("  "):
-            fm[key] = (fm[key] + " " + line.strip()).strip(" >")
-    return fm
+    try:
+        fm = yaml.safe_load(m.group(1))
+    except yaml.YAMLError as e:
+        err(f"{p.relative_to(ROOT)}: frontmatter is not valid YAML ({e})")
+        return None
+    return fm if isinstance(fm, dict) else None
+
+def load_yaml(p):
+    try:
+        return yaml.safe_load(Path(p).read_text())
+    except Exception as e:  # noqa: BLE001
+        err(f"{p}: not valid YAML ({e})")
+        return None
 
 class Upstream:
     def __init__(self, offline, local):
@@ -111,11 +120,9 @@ def main():
 
     # ---- skills
     skills = {}
+    META_KEYS = ("layer", "package", "status", "namedBy", "consumes", "consumesOptional", "produces", "sopRefs", "sgauthoringCode")
     for layer in LAYERS:
-        defs_dir = ROOT / layer / "skills/skill-definitions"
         for pkg_dir in sorted((ROOT / layer / "skills").glob("*/")):
-            if pkg_dir.name == "skill-definitions":
-                continue
             manifest = load_json(pkg_dir / "package-manifest.json") if (pkg_dir / "package-manifest.json").exists() else None
             if manifest is None:
                 err(f"{pkg_dir.relative_to(ROOT)}: missing package-manifest.json")
@@ -131,7 +138,9 @@ def main():
                     err(f"{rel}: duplicate skill id '{sid}'")
                 fm = frontmatter(md)
                 if fm is None:
-                    err(f"{rel}: no YAML frontmatter"); continue
+                    if not md.read_text().startswith("---\n"):
+                        err(f"{rel}: no YAML frontmatter")
+                    continue
                 if fm.get("name") != sid:
                     err(f"{rel}: frontmatter name '{fm.get('name')}' != file name '{sid}'")
                 if not fm.get("description"):
@@ -144,15 +153,18 @@ def main():
                     contracts[k] = load_json(ROOT / p)
                 if "## Definition of Done" not in md.read_text():
                     err(f"{rel}: no '## Definition of Done' section")
-                d = load_json(defs_dir / f"{sid}.json") if (defs_dir / f"{sid}.json").exists() else None
-                if d is None:
-                    err(f"{rel}: missing skill definition {defs_dir.relative_to(ROOT)}/{sid}.json"); continue
+                d = fm.get("metadata")
+                if not isinstance(d, dict):
+                    err(f"{rel}: frontmatter has no metadata mapping"); continue
+                missing = [k for k in META_KEYS if k not in d]
+                if missing:
+                    err(f"{rel}: metadata is missing {missing}"); continue
+                d.setdefault("dakComponent", None)
+                for k in ("consumes", "consumesOptional", "produces", "namedBy", "sopRefs"):
+                    d[k] = d[k] or []
                 if d.get("package") != pkg_dir.name or d.get("layer") != layer:
-                    err(f"{sid}: skill definition package/layer does not match its location")
+                    err(f"{rel}: metadata package/layer ({d.get('package')}/{d.get('layer')}) does not match its location")
                 skills[sid] = {"def": d, "contracts": contracts, "layer": layer}
-        for f in defs_dir.glob("*.json"):
-            if f.stem not in skills:
-                err(f"{f.relative_to(ROOT)}: skill definition with no skill file")
 
     def camel(t):
         parts = re.split(r"[.\-]", t)
@@ -193,7 +205,7 @@ def main():
             err(f"{sid}: output x-produces {out.get('x-produces')} != definition produces {d['produces']}")
 
     # ---- process map and dataflow
-    pm = load_json(ROOT / "process/process-map.json") or {}
+    pm = load_yaml(ROOT / "process/process-map.yaml") or {}
     external, types = pm.get("externalArtifactTypes", {}), pm.get("artifactTypes", {})
     producers = {}
     for sid, s in skills.items():
@@ -226,7 +238,7 @@ def main():
             err(f"{sid}: not used by any process task")
 
     # ---- dispatch
-    disp = load_json(ROOT / "process/dak-component-dispatch.json") or {}
+    disp = load_yaml(ROOT / "process/dak-component-dispatch.yaml") or {}
     for v, sid in {**disp.get("dispatch", {}), **disp.get("proposed", {})}.items():
         if sid not in skills:
             err(f"dak-component-dispatch {v}: unknown skill '{sid}'")
