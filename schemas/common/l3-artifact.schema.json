@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/schemas/common/l3-artifact.schema.json",
+  "x-definition": "l3Artifact",
+  "x-origin": "smart-skills. Skill contracts copy it inline under definitions.l3Artifact; scripts/validate_repo.py checks the copies match.",
+  "title": "L3 artifact",
+  "description": "One L3 asset the authoring wrote. Defined in smart-skills schemas/common/l3-artifact.schema.json and copied inline wherever it is passed on; scripts/validate_repo.py checks the copies match.",
+  "type": "object",
+  "required": [
+    "path",
+    "type"
+  ],
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "fsh",
+        "json",
+        "xml",
+        "cql",
+        "map",
+        "markdown"
+      ]
+    },
+    "resourceType": {
+      "type": "string",
+      "description": "FHIR resource type, when the artifact is a resource."
+    },
+    "canonical": {
+      "type": "string",
+      "format": "uri"
+    },
+    "conformsTo": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Profiles the artifact claims (CRMI, CPG, SDC, CQFM, SG…)."
+    },
+    "l2Sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids of the L2 items this artifact realises (data element, decision table, indicator, requirement, persona, activity)."
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "smart-l2-components",
+  "version": "0.1.0",
+  "status": "scaffold",
+  "description": "One skill per DAK component: the fine-grained authoring that smart-base `l2-dak-authoring` dispatches to by `dakComponent`, plus cross-component streamlining.",
+  "skills": [
+    "author-business-processes",
+    "author-data-dictionary",
+    "author-decision-logic",
+    "author-functional-requirements",
+    "author-health-interventions",
+    "author-indicators",
+    "author-non-functional-requirements",
+    "author-personas",
+    "author-scheduling-logic",
+    "author-test-scenarios",
+    "author-user-scenarios",
+    "streamline-dak"
+  ]
+}

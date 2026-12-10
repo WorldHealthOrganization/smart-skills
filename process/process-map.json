@@ -1,0 +1,493 @@
+{
+  "$comment": "BPMN task → smart-skills skills → artifact types consumed/produced. BPMN paths are in WorldHealthOrganization/smart-base. Generated from the skill definitions; scripts/validate_repo.py checks it against them.",
+  "upstream": "https://github.com/WorldHealthOrganization/smart-base",
+  "externalArtifactTypes": {
+    "l1.guidelines": "WHO L1 narrative guidelines, operational handbooks and other normative sources (citations or file paths).",
+    "l1.kg": "The L1 knowledge graph produced upstream by smart-base recommendation-extraction (path to the graph).",
+    "l2.dependencies": "smart-base l2-dependency-choice output: the DAK assets reused, adapted or extended.",
+    "l3.dependencies": "smart-base l3-dependency-choice output: the IG packages the L3 build depends on.",
+    "ref.uhc-interventions": "WHO UHC Compendium menu of interventions for the programme area.",
+    "ref.dhi-classification": "WHO Classification of digital interventions, services and applications in health (2nd ed.).",
+    "commons.personas": "Common Personas list (smart-base ActorDefinitions and the WHO Commons persona register).",
+    "commons.element-definitions": "Common element definitions / glossary (WHO Commons), for reuse in logical models.",
+    "commons.profiles": "Common profiles and extensions from IG dependencies (e.g. SMART base, commons clinical encounter).",
+    "commons.valuesets": "SMART common ValueSets and CodeSystems.",
+    "commons.cql": "Common CQL libraries (FHIRHelpers, FHIRCommon, WHOCommon, …).",
+    "commons.business-processes": "Business Process repository (reusable L3 process PlanDefinitions).",
+    "terminology.service": "A FHIR terminology server for lookup, validation and mapping (e.g. tx.fhir.org, ICD-11 API).",
+    "ig.repository": "The IG repository: sushi-config.yaml, index.config.json (contentTypes.dak) and input/ folders."
+  },
+  "artifactTypes": {
+    "l2.health-interventions": {
+      "description": "DAK component 1: health interventions, recommendations and DHIs (markdown/spreadsheet).",
+      "producedBy": "author-health-interventions"
+    },
+    "l2.personas": {
+      "description": "DAK component 2: generic personas.",
+      "producedBy": "author-personas"
+    },
+    "l2.user-scenarios": {
+      "description": "DAK component 3: user scenario narratives.",
+      "producedBy": "author-user-scenarios"
+    },
+    "l2.business-processes": {
+      "description": "DAK component 4: overview + per-process BPMN 2.0 files.",
+      "producedBy": "author-business-processes"
+    },
+    "l2.data-dictionary": {
+      "description": "DAK component 5: core data dictionary (spreadsheet per template v2.1).",
+      "producedBy": "author-data-dictionary"
+    },
+    "l2.decision-logic": {
+      "description": "DAK component 6: decision tables (DMN + spreadsheet).",
+      "producedBy": "author-decision-logic"
+    },
+    "l2.scheduling-logic": {
+      "description": "DAK component 7: scheduling tables (DMN + spreadsheet).",
+      "producedBy": "author-scheduling-logic"
+    },
+    "l2.indicators": {
+      "description": "DAK component 8: indicators and performance metrics (spreadsheet).",
+      "producedBy": "author-indicators"
+    },
+    "l2.functional-requirements": {
+      "description": "DAK component 9a: functional requirements (spreadsheet).",
+      "producedBy": "author-functional-requirements"
+    },
+    "l2.non-functional-requirements": {
+      "description": "DAK component 9a: non-functional requirements (spreadsheet).",
+      "producedBy": "author-non-functional-requirements"
+    },
+    "l2.test-scenarios": {
+      "description": "DAK component 9b: test scenarios and test data descriptors.",
+      "producedBy": "author-test-scenarios"
+    },
+    "l2.streamline-report": {
+      "description": "Cross-component streamlining findings (SOP 2.1.6).",
+      "producedBy": "streamline-dak"
+    },
+    "l3.logical-models": {
+      "description": "FHIR logical models (input/fsh/models).",
+      "producedBy": "author-logical-models"
+    },
+    "l3.profiles": {
+      "description": "FHIR profiles and extensions (input/fsh/profiles, input/fsh/extensions).",
+      "producedBy": "author-fhir-profiles"
+    },
+    "l3.questionnaires": {
+      "description": "Questionnaires and example QuestionnaireResponses.",
+      "producedBy": "author-questionnaires"
+    },
+    "l3.structure-maps": {
+      "description": "StructureMaps and test bundle (input/maps).",
+      "producedBy": "author-structure-maps"
+    },
+    "l3.codesystems": {
+      "description": "CodeSystems (input/fsh/codesystems).",
+      "producedBy": "author-code-systems"
+    },
+    "l3.valuesets": {
+      "description": "ValueSets (input/fsh/valuesets).",
+      "producedBy": "author-value-sets"
+    },
+    "l3.conceptmaps": {
+      "description": "ConceptMaps (input/fsh/conceptmaps).",
+      "producedBy": "author-concept-maps"
+    },
+    "l3.concept-mappings": {
+      "description": "Concept mapping table to Commons / ICD-11 / SNOMED CT / LOINC, plus Commons onboarding proposals.",
+      "producedBy": "map-concepts"
+    },
+    "l3.cql": {
+      "description": "CQL libraries (input/cql) and their Library resources.",
+      "producedBy": "author-cql"
+    },
+    "l3.plan-definitions": {
+      "description": "PlanDefinitions / ActivityDefinitions for processes and decision tables, with example CarePlans.",
+      "producedBy": "author-plan-definitions"
+    },
+    "l3.actor-definitions": {
+      "description": "ActorDefinitions (input/fsh/actors) and persona narrative page.",
+      "producedBy": "author-actor-definitions"
+    },
+    "l3.measures": {
+      "description": "Measures, example MeasureReports and evaluation bundles.",
+      "producedBy": "author-measures"
+    },
+    "l3.requirements": {
+      "description": "FHIR Requirements resources (SGRequirements).",
+      "producedBy": "author-fhir-requirements"
+    },
+    "l3.example-scenarios": {
+      "description": "ExampleScenarios (input/fsh/scenarios).",
+      "producedBy": "author-example-scenarios"
+    },
+    "l3.test-cases": {
+      "description": "TestPlans, TestScripts and test data (input/testing).",
+      "producedBy": "author-test-cases"
+    },
+    "l3.examples": {
+      "description": "Example instances (input/fsh/examples).",
+      "producedBy": "author-examples"
+    },
+    "qa.dak-validation-report": {
+      "description": "DAK validation report (schema, L1 accuracy, cross-component consistency, L3 readiness).",
+      "producedBy": "validate-dak-content"
+    },
+    "qa.ig-qa-report": {
+      "description": "Triaged IG Publisher QA report.",
+      "producedBy": "run-qa-checks"
+    },
+    "qa.conformance-report": {
+      "description": "Per-resource profile conformance report.",
+      "producedBy": "validate-artifact-conformance"
+    },
+    "qa.functionality-report": {
+      "description": "Execution results of extraction, CQL, $apply and $evaluate-measure tests.",
+      "producedBy": "validate-l3-functionality"
+    }
+  },
+  "tasks": [
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_L1Library",
+      "smartBaseSkills": [
+        "dak-l1-library"
+      ],
+      "skills": [
+        "author-health-interventions"
+      ],
+      "consumes": [
+        "l1.guidelines",
+        "ref.uhc-interventions",
+        "ref.dhi-classification"
+      ],
+      "produces": [
+        "l2.health-interventions"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Personas",
+      "smartBaseSkills": [
+        "l2-dak-authoring",
+        "l2-component-edit-review"
+      ],
+      "skills": [
+        "author-personas",
+        "author-user-scenarios"
+      ],
+      "consumes": [
+        "l1.guidelines",
+        "l2.health-interventions",
+        "l2.personas"
+      ],
+      "produces": [
+        "l2.personas",
+        "l2.user-scenarios"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Bpmn",
+      "smartBaseSkills": [
+        "bpmn-authoring",
+        "l2-component-edit-review"
+      ],
+      "skills": [
+        "author-business-processes"
+      ],
+      "consumes": [
+        "l2.personas",
+        "l2.user-scenarios"
+      ],
+      "produces": [
+        "l2.business-processes"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_DataDict",
+      "smartBaseSkills": [
+        "l2-dak-authoring",
+        "l2-component-edit-review"
+      ],
+      "skills": [
+        "author-data-dictionary"
+      ],
+      "consumes": [
+        "l2.business-processes"
+      ],
+      "produces": [
+        "l2.data-dictionary"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Indicators",
+      "smartBaseSkills": [
+        "l2-dak-authoring",
+        "indicator-extraction",
+        "l2-component-edit-review"
+      ],
+      "skills": [
+        "author-indicators",
+        "author-functional-requirements",
+        "author-non-functional-requirements"
+      ],
+      "consumes": [
+        "l2.data-dictionary",
+        "l1.guidelines",
+        "l2.personas",
+        "l2.business-processes",
+        "l2.user-scenarios"
+      ],
+      "produces": [
+        "l2.indicators",
+        "l2.functional-requirements",
+        "l2.non-functional-requirements"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Terminology",
+      "smartBaseSkills": [
+        "terminology-management",
+        "l2-component-edit-review"
+      ],
+      "skills": [
+        "map-concepts"
+      ],
+      "consumes": [
+        "l2.data-dictionary"
+      ],
+      "produces": [
+        "l3.concept-mappings"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Dmn",
+      "smartBaseSkills": [
+        "dmn-authoring",
+        "l2-component-edit-review"
+      ],
+      "skills": [
+        "author-decision-logic",
+        "author-scheduling-logic"
+      ],
+      "consumes": [
+        "l2.business-processes",
+        "l2.data-dictionary",
+        "l1.guidelines"
+      ],
+      "produces": [
+        "l2.decision-logic",
+        "l2.scheduling-logic"
+      ]
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": null,
+      "smartBaseSkills": [],
+      "skills": [
+        "author-test-scenarios"
+      ],
+      "consumes": [
+        "l2.personas",
+        "l2.functional-requirements",
+        "l2.decision-logic"
+      ],
+      "produces": [
+        "l2.test-scenarios"
+      ],
+      "proposedTaskName": "Author test scenarios"
+    },
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_AssembleDak",
+      "smartBaseSkills": [
+        "content-validate",
+        "l3-readiness"
+      ],
+      "skills": [
+        "streamline-dak",
+        "validate-dak-content"
+      ],
+      "consumes": [
+        "l2.personas",
+        "l2.user-scenarios",
+        "l2.business-processes",
+        "l2.data-dictionary",
+        "l2.decision-logic",
+        "l2.indicators",
+        "l2.functional-requirements"
+      ],
+      "produces": [
+        "l2.streamline-report",
+        "qa.dak-validation-report"
+      ]
+    },
+    {
+      "process": "Process_L2ComponentEditReview",
+      "bpmn": "smart-base/L2/collab/processes/l2-component-edit-review.bpmn",
+      "task": "Task_Edit",
+      "smartBaseSkills": [
+        "l2-dak-authoring",
+        "l2-component-edit-review",
+        "bpmn-authoring",
+        "dmn-authoring",
+        "indicator-extraction"
+      ],
+      "skills": [
+        "author-personas",
+        "author-user-scenarios",
+        "author-business-processes",
+        "author-data-dictionary",
+        "author-decision-logic",
+        "author-scheduling-logic",
+        "author-indicators",
+        "author-functional-requirements",
+        "author-non-functional-requirements"
+      ],
+      "consumes": [
+        "l1.guidelines",
+        "l2.health-interventions",
+        "l2.personas",
+        "l2.user-scenarios",
+        "l2.business-processes",
+        "l2.data-dictionary"
+      ],
+      "produces": [
+        "l2.personas",
+        "l2.user-scenarios",
+        "l2.business-processes",
+        "l2.data-dictionary",
+        "l2.decision-logic",
+        "l2.scheduling-logic",
+        "l2.indicators",
+        "l2.functional-requirements",
+        "l2.non-functional-requirements"
+      ]
+    },
+    {
+      "process": "Process_L2ComponentEditReview",
+      "bpmn": "smart-base/L2/collab/processes/l2-component-edit-review.bpmn",
+      "task": "Task_Check",
+      "smartBaseSkills": [
+        "content-validate",
+        "l3-readiness"
+      ],
+      "skills": [
+        "validate-dak-content"
+      ],
+      "consumes": [
+        "l2.data-dictionary",
+        "l2.business-processes"
+      ],
+      "produces": [
+        "qa.dak-validation-report"
+      ]
+    },
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "Task_MapL2",
+      "smartBaseSkills": [
+        "l3-fhir-authoring",
+        "l2-dak-authoring",
+        "terminology-management",
+        "l2-component-edit-review",
+        "content-validate",
+        "l3-readiness"
+      ],
+      "skills": [
+        "author-logical-models",
+        "author-fhir-profiles",
+        "author-questionnaires",
+        "author-structure-maps",
+        "author-code-systems",
+        "author-value-sets",
+        "author-concept-maps",
+        "map-concepts",
+        "author-cql",
+        "author-plan-definitions",
+        "author-actor-definitions",
+        "author-measures",
+        "author-fhir-requirements",
+        "author-example-scenarios",
+        "author-test-cases",
+        "author-examples",
+        "validate-dak-content"
+      ],
+      "consumes": [
+        "l2.data-dictionary",
+        "ig.repository",
+        "l3.logical-models",
+        "l3.valuesets",
+        "l3.profiles",
+        "l3.codesystems",
+        "l2.decision-logic",
+        "l2.business-processes",
+        "l3.cql",
+        "l3.actor-definitions",
+        "l2.personas",
+        "l2.indicators",
+        "l2.functional-requirements",
+        "l2.non-functional-requirements",
+        "l3.plan-definitions",
+        "l2.user-scenarios"
+      ],
+      "produces": [
+        "l3.logical-models",
+        "l3.profiles",
+        "l3.questionnaires",
+        "l3.structure-maps",
+        "l3.codesystems",
+        "l3.valuesets",
+        "l3.conceptmaps",
+        "l3.concept-mappings",
+        "l3.cql",
+        "l3.plan-definitions",
+        "l3.actor-definitions",
+        "l3.measures",
+        "l3.requirements",
+        "l3.example-scenarios",
+        "l3.test-cases",
+        "l3.examples",
+        "qa.dak-validation-report"
+      ]
+    },
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "CallActivity_L3Fhir",
+      "smartBaseSkills": [
+        "l3-fhir-authoring"
+      ],
+      "skills": [
+        "run-qa-checks",
+        "validate-artifact-conformance",
+        "validate-l3-functionality"
+      ],
+      "consumes": [
+        "ig.repository",
+        "l3.test-cases"
+      ],
+      "produces": [
+        "qa.ig-qa-report",
+        "qa.conformance-report",
+        "qa.functionality-report"
+      ]
+    }
+  ]
+}

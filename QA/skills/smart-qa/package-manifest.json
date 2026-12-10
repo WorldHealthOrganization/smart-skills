@@ -1,0 +1,12 @@
+{
+  "name": "smart-qa",
+  "version": "0.1.0",
+  "status": "scaffold",
+  "description": "Validation skills for DAK content and the built IG: content checks, IG Publisher QA, profile conformance and executable-artifact tests.",
+  "skills": [
+    "run-qa-checks",
+    "validate-artifact-conformance",
+    "validate-dak-content",
+    "validate-l3-functionality"
+  ]
+}

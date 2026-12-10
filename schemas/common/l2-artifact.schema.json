@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/schemas/common/l2-artifact.schema.json",
+  "x-definition": "l2Artifact",
+  "x-origin": "smart-base L2/schemas/skills/l2-dak-authoring/output.schema.json. Skill contracts copy it inline under definitions.l2Artifact; scripts/validate_repo.py checks the copies match.",
+  "title": "L2 artifact",
+  "description": "One L2 asset the authoring wrote. Defined by the l2-dak-authoring output contract and copied inline wherever it is passed on; the stage chain check compares the copies.",
+  "type": "object",
+  "required": [
+    "path",
+    "type"
+  ],
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "bpmn",
+        "dmn",
+        "spreadsheet",
+        "markdown",
+        "fsh"
+      ]
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}

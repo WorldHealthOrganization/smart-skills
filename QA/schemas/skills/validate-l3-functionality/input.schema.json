@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/QA/schemas/skills/validate-l3-functionality/input.schema.json",
+  "title": "Validate L3 functionality — input",
+  "description": "Input contract for the validate-l3-functionality skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "type": "object",
+  "required": [
+    "l3TestCases",
+    "igRepository"
+  ],
+  "properties": {
+    "existingContent": {
+      "type": "string",
+      "description": "Path to existing content being iterated on (if any)."
+    },
+    "sprintNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Current sprint/iteration number."
+    },
+    "l3TestCases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "TestPlans, TestScripts and test data (input/testing).",
+      "minItems": 1
+    },
+    "igRepository": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "The IG repository: sushi-config.yaml, index.config.json (contentTypes.dak) and input/ folders.",
+      "minItems": 1
+    },
+    "l3StructureMaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "StructureMaps and test bundle (input/maps)."
+    },
+    "l3Measures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "Measures, example MeasureReports and evaluation bundles."
+    },
+    "l3PlanDefinitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "PlanDefinitions / ActivityDefinitions for processes and decision tables, with example CarePlans."
+    },
+    "l3Cql": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "CQL libraries (input/cql) and their Library resources."
+    }
+  },
+  "definitions": {
+    "artifactRef": {
+      "title": "Artifact reference",
+      "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Repository-relative path, URL or canonical."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "bpmn",
+            "dmn",
+            "xlsx",
+            "csv",
+            "markdown",
+            "pdf",
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "url",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version or commit of the referenced content, when known."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "author-fhir-requirements",
+  "name": "Author FHIR Requirements",
+  "description": "Create FHIR Requirements resources (SGRequirements) for every functional and non-functional requirement, linked to personas and processes.",
+  "package": "smart-l3-artefacts",
+  "layer": "L3",
+  "status": "stub",
+  "dakComponent": null,
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorFHIRRequirements",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": null,
+  "namedBy": [
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "Task_MapL2"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:l3-fhir-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-dak-authoring",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l2.functional-requirements",
+    "l2.non-functional-requirements",
+    "l3.actor-definitions",
+    "l3.plan-definitions"
+  ],
+  "consumesOptional": [
+    "l3.dependencies"
+  ],
+  "produces": [
+    "l3.requirements"
+  ],
+  "sopRefs": [
+    {
+      "file": "l3_requirements.md",
+      "section": "Requirements",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l3_requirements.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l3",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

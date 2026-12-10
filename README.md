@@ -1,0 +1,146 @@
+# smart-skills
+
+Agent skills for authoring **WHO SMART Guidelines**: the **L2** Digital Adaptation Kit (DAK) and the **L3** FHIR Implementation Guide, plus the QA checks around them.
+
+The authoring process is a set of BPMN diagrams. Each task in a diagram calls one or more skills. Each skill has a fixed **input schema** and **output schema** (JSON Schema draft-07), so the output of one step can be checked as the input of the next.
+
+> **Status: scaffold.** All 32 skills have their contract, process links and Definition of Done. Their step-by-step procedures are still `TODO`.
+
+## How it fits with smart-base
+
+The processes, and the coarse skills they name, are defined in [WorldHealthOrganization/smart-base](https://github.com/WorldHealthOrganization/smart-base). This repo supplies the **fine-grained skills** those steps need:
+
+```
+smart-base  L2/collab/processes/l2-dak-authoring.bpmn   (Process_L2Dak)
+  Task_Personas / Task_Bpmn / Task_DataDict / Task_Indicators / Task_Dmn / Task_Terminology
+    └─ call  l2-component-edit-review.bpmn (Task_Edit → Task_Check → stage → review)
+         Task_Edit  ── smart-base `l2-dak-authoring` {dakComponent} ──►  smart-skills  L2/author-<component>
+         Task_Check ──────────────────────────────────────────────────►  smart-skills  QA/validate-dak-content
+  Task_AssembleDak ───────────────────────────────────────────────────►  streamline-dak, validate-dak-content
+
+smart-base  L3/collab/processes/dak-l3-ig.bpmn          (Process_DakL3Ig)
+  Task_MapL2 ─────────────────────────────────────────────────────────►  smart-skills  L3/author-* (16 skills)
+  CallActivity_L3Fhir (fhir-harness l3-fhir-authoring: FSH → SUSHI → Publisher)
+                     ─────────────────────────────────────────────────►  smart-skills  QA/run-qa-checks, validate-*
+```
+
+- [`process/process-map.json`](process/process-map.json) lists every BPMN task with the smart-base skills it names, the smart-skills skills it uses, and the artifact types it consumes and produces.
+- [`process/dak-component-dispatch.json`](process/dak-component-dispatch.json) maps each value of smart-base `l2-dak-authoring`'s `dakComponent` input to the skill here that authors it.
+
+The skill content is based on the SOPs in [WorldHealthOrganization/smart-ig-starter-kit](https://github.com/WorldHealthOrganization/smart-ig-starter-kit): `l2_dak_authoring.md` for L2, and the `l3_*.md` pages (Inputs / Outputs / Activities / Definition of Done) for L3. Every skill links to the SOP section it implements.
+
+## Layout
+
+The layout follows smart-base's layer/package convention, so its skill installer can pick these packages up:
+
+```
+<Layer>/skills/<package>/<skill-id>.md            the skill (frontmatter: name, description, input, output)
+<Layer>/skills/<package>/package-manifest.json    the package's skill list
+<Layer>/skills/skill-definitions/<skill-id>.json  metadata: BPMN tasks, SGAuthoring code, SOP refs, consumes/produces
+<Layer>/schemas/skills/<skill-id>/input.schema.json
+<Layer>/schemas/skills/<skill-id>/output.schema.json
+schemas/common/                                   shared definitions, copied inline into each contract
+process/                                          process map and dakComponent dispatch
+scripts/validate_repo.py                          repository checks
+```
+
+## Skills
+
+★ = an SGAuthoring code proposed here; it is not in smart-base's catalogue yet.
+
+### L2: DAK components (`smart-l2-components`)
+
+| Skill | `dakComponent` | BPMN task(s) | SGAuthoring code |
+|---|---|---|---|
+| [`author-business-processes`](L2/skills/smart-l2-components/author-business-processes.md) | `business-processes` | `Task_Bpmn`, `Task_Edit` | AuthorBusinessProcesses |
+| [`author-data-dictionary`](L2/skills/smart-l2-components/author-data-dictionary.md) | `data-dictionary` | `Task_DataDict`, `Task_Edit` | AuthorDataDictionary |
+| [`author-decision-logic`](L2/skills/smart-l2-components/author-decision-logic.md) | `decision-logic` | `Task_Dmn`, `Task_Edit` | AuthorDecisionLogic |
+| [`author-functional-requirements`](L2/skills/smart-l2-components/author-functional-requirements.md) | `functional-requirements` | `Task_Indicators`, `Task_Edit` | AuthorFunctionalRequirements |
+| [`author-health-interventions`](L2/skills/smart-l2-components/author-health-interventions.md) | – | `Task_L1Library` | AuthorHealthInterventions ★ |
+| [`author-indicators`](L2/skills/smart-l2-components/author-indicators.md) | `indicators` | `Task_Indicators`, `Task_Edit` | AuthorIndicators |
+| [`author-non-functional-requirements`](L2/skills/smart-l2-components/author-non-functional-requirements.md) | `non-functional-requirements` | `Task_Indicators`, `Task_Edit` | AuthorFunctionalRequirements |
+| [`author-personas`](L2/skills/smart-l2-components/author-personas.md) | `personas` | `Task_Personas`, `Task_Edit` | AuthorPersonas |
+| [`author-scheduling-logic`](L2/skills/smart-l2-components/author-scheduling-logic.md) | `scheduling-logic` | `Task_Dmn`, `Task_Edit` | AuthorSchedulingLogic |
+| [`author-test-scenarios`](L2/skills/smart-l2-components/author-test-scenarios.md) | – | *(proposed)* | AuthorTestScenarios ★ |
+| [`author-user-scenarios`](L2/skills/smart-l2-components/author-user-scenarios.md) | `user-scenarios` | `Task_Personas`, `Task_Edit` | AuthorUserScenarios |
+| [`streamline-dak`](L2/skills/smart-l2-components/streamline-dak.md) | – | `Task_AssembleDak` | ValidateDAKContent |
+
+### L3: FHIR artefacts (`smart-l3-artefacts`)
+
+| Skill | Produces | BPMN task(s) | SGAuthoring code |
+|---|---|---|---|
+| [`author-actor-definitions`](L3/skills/smart-l3-artefacts/author-actor-definitions.md) | `l3.actor-definitions` | `Task_MapL2` | AuthorActorDefinitions |
+| [`author-code-systems`](L3/skills/smart-l3-artefacts/author-code-systems.md) | `l3.codesystems` | `Task_MapL2` | AuthorCodeSystems |
+| [`author-concept-maps`](L3/skills/smart-l3-artefacts/author-concept-maps.md) | `l3.conceptmaps` | `Task_MapL2` | AuthorConceptMaps |
+| [`author-cql`](L3/skills/smart-l3-artefacts/author-cql.md) | `l3.cql` | `Task_MapL2` | AuthorCQL |
+| [`author-example-scenarios`](L3/skills/smart-l3-artefacts/author-example-scenarios.md) | `l3.example-scenarios` | `Task_MapL2` | AuthorExampleScenarios |
+| [`author-examples`](L3/skills/smart-l3-artefacts/author-examples.md) | `l3.examples` | `Task_MapL2` | AuthorExamples ★ |
+| [`author-fhir-profiles`](L3/skills/smart-l3-artefacts/author-fhir-profiles.md) | `l3.profiles` | `Task_MapL2` | AuthorFHIRProfiles |
+| [`author-fhir-requirements`](L3/skills/smart-l3-artefacts/author-fhir-requirements.md) | `l3.requirements` | `Task_MapL2` | AuthorFHIRRequirements |
+| [`author-logical-models`](L3/skills/smart-l3-artefacts/author-logical-models.md) | `l3.logical-models` | `Task_MapL2` | AuthorLogicalModels |
+| [`author-measures`](L3/skills/smart-l3-artefacts/author-measures.md) | `l3.measures` | `Task_MapL2` | AuthorMeasures |
+| [`author-plan-definitions`](L3/skills/smart-l3-artefacts/author-plan-definitions.md) | `l3.plan-definitions` | `Task_MapL2` | AuthorPlanDefinitions |
+| [`author-questionnaires`](L3/skills/smart-l3-artefacts/author-questionnaires.md) | `l3.questionnaires` | `Task_MapL2` | AuthorQuestionnaires |
+| [`author-structure-maps`](L3/skills/smart-l3-artefacts/author-structure-maps.md) | `l3.structure-maps` | `Task_MapL2` | AuthorStructureMaps |
+| [`author-test-cases`](L3/skills/smart-l3-artefacts/author-test-cases.md) | `l3.test-cases` | `Task_MapL2` | AuthorTestCases |
+| [`author-value-sets`](L3/skills/smart-l3-artefacts/author-value-sets.md) | `l3.valuesets` | `Task_MapL2` | AuthorValueSets |
+| [`map-concepts`](L3/skills/smart-l3-artefacts/map-concepts.md) | `l3.concept-mappings` | `Task_Terminology`, `Task_MapL2` | MapConcepts |
+
+### QA (`smart-qa`)
+
+| Skill | Produces | BPMN task(s) | SGAuthoring code |
+|---|---|---|---|
+| [`run-qa-checks`](QA/skills/smart-qa/run-qa-checks.md) | `qa.ig-qa-report` | `CallActivity_L3Fhir` | RunQAChecks |
+| [`validate-artifact-conformance`](QA/skills/smart-qa/validate-artifact-conformance.md) | `qa.conformance-report` | `CallActivity_L3Fhir` | ValidateArtifactConformance |
+| [`validate-dak-content`](QA/skills/smart-qa/validate-dak-content.md) | `qa.dak-validation-report` | `Task_Check`, `Task_AssembleDak`, `Task_MapL2` | ValidateDAKContent |
+| [`validate-l3-functionality`](QA/skills/smart-qa/validate-l3-functionality.md) | `qa.functionality-report` | `CallActivity_L3Fhir` | ValidateL3Functionality |
+
+Content review/approval, project management and L1 review are out of scope for this first pass.
+
+## Contracts
+
+- **Inputs** are named after the artifact types they take (`l2.data-dictionary` → `l2DataDictionary`), as arrays of `artifactRef`. A type listed under a skill's `consumes` is required; one under `consumesOptional` is not. Dependency choices use smart-base's `dependencyChoice` shape.
+- **L2 outputs** are a superset of smart-base `l2-dak-authoring` output (`artifacts`, `status`, `validationIssues`, `stagingLinks`), so every result is also a valid `l2-dak-authoring` result.
+- **L3 outputs** add `coverage`: which L2 items were realised and which were not, with reasons. This is what lets the SOP's "every … shall …" Definition-of-Done items be checked.
+- **QA outputs** report `result` (`pass` / `fail` / `skip`) and `issues`, each assigned to the skill that owns the fix. A tool that is missing gives `skip`, never `pass`.
+- Shared definitions are **copied inline**, as smart-base does, and must match [`schemas/common`](schemas/common) exactly. `l2Artifact`, `stagingLinks`, `dependencyChoice` and `dependencyRow` are copied verbatim from smart-base.
+
+## Validating
+
+```bash
+pip install jsonschema
+python scripts/validate_repo.py
+```
+
+The script checks:
+- the frontmatter, manifests and skill definitions;
+- that every schema is valid draft-07 and its inline copies match `schemas/common`;
+- that every input a skill consumes is produced upstream or is an external type;
+- that process-map entries agree with the skill definitions;
+- that every starter-kit SOP section is covered;
+- **against smart-base**: that BPMN task IDs exist, that every `dakComponent` value is dispatched, and that L2 outputs are valid against the upstream `l2-dak-authoring` output contract.
+
+Use `--offline` to skip the smart-base checks, `--smart-base PATH` to use a local checkout, and `--strict` to fail on warnings.
+
+## Writing a stub's procedure
+
+1. Read the SOP section(s) under **Sources** in the skill file.
+2. Replace `## Steps` with the procedure, written for an agent: explain why each step matters, and name the tools (SUSHI, IG Publisher, smart-base extractors).
+3. Keep the input and output contracts as they are, or change them along with every skill that consumes the same artifact type.
+4. Add test cases under an `evals/` folder next to the skill, then set `status` to `draft` in its skill definition.
+
+## Upstream
+
+This repo depends on these WorldHealthOrganization/smart-base files:
+
+- `smart-base/L2/collab/processes/l2-dak-authoring.bpmn`, `l2-component-edit-review.bpmn`
+- `smart-base/L3/collab/processes/dak-l3-ig.bpmn`
+- `smart-base/L2/schemas/skills/l2-dak-authoring/input.schema.json` and `output.schema.json`
+- `input/fsh/models/*.fsh` (DAK logical models) and the `SGAuthoring.Skills.*` Requirements
+
+These arrive on smart-base `main` with WorldHealthOrganization/smart-base#340. Until then, `validate_repo.py` gives a warning instead of an error when they are missing.
+
+Open questions:
+1. L3 skills hand their output to fhir-harness's `l3-fhir-authoring` (`Process_L3Fhir`). Its source-model input contract hasn't been checked yet.
+2. Should `health-interventions` and `test-scenarios` be proposed as new `dakComponent` values, and AuthorHealthInterventions, AuthorTestScenarios and AuthorExamples as new SGAuthoring codes?
+3. Component 1 overlaps with smart-base `dak-l1-library` (`Task_L1Library`).

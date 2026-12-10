@@ -1,0 +1,65 @@
+{
+  "id": "author-decision-logic",
+  "name": "Author decision-support logic (DAK component 6)",
+  "description": "Turn the L1 decision rules into DMN decision tables with inputs, outputs, triggers and annotations.",
+  "package": "smart-l2-components",
+  "layer": "L2",
+  "status": "stub",
+  "dakComponent": "decision-logic",
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorDecisionLogic",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": "DecisionSupportLogic",
+  "namedBy": [
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Dmn"
+    },
+    {
+      "process": "Process_L2ComponentEditReview",
+      "bpmn": "smart-base/L2/collab/processes/l2-component-edit-review.bpmn",
+      "task": "Task_Edit"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:dmn-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-component-edit-review",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l2.business-processes",
+    "l2.data-dictionary",
+    "l1.guidelines"
+  ],
+  "consumesOptional": [
+    "l1.kg"
+  ],
+  "produces": [
+    "l2.decision-logic"
+  ],
+  "sopRefs": [
+    {
+      "file": "l2_dak_authoring.md",
+      "section": "2.1.5.3 Develop the decision-support logic",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_dak_authoring.md"
+    },
+    {
+      "file": "l2_templates.md",
+      "section": "Decision-support logic template",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_templates.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l2",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

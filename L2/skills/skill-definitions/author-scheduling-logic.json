@@ -1,0 +1,63 @@
+{
+  "id": "author-scheduling-logic",
+  "name": "Author scheduling logic (DAK component 7)",
+  "description": "Express the schedules for follow-up visits and services as DMN scheduling tables.",
+  "package": "smart-l2-components",
+  "layer": "L2",
+  "status": "stub",
+  "dakComponent": "scheduling-logic",
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorSchedulingLogic",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": "DecisionSupportLogic",
+  "namedBy": [
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Dmn"
+    },
+    {
+      "process": "Process_L2ComponentEditReview",
+      "bpmn": "smart-base/L2/collab/processes/l2-component-edit-review.bpmn",
+      "task": "Task_Edit"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:dmn-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-component-edit-review",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l2.business-processes",
+    "l2.data-dictionary",
+    "l1.guidelines"
+  ],
+  "consumesOptional": [],
+  "produces": [
+    "l2.scheduling-logic"
+  ],
+  "sopRefs": [
+    {
+      "file": "l2_dak_authoring.md",
+      "section": "2.1.5.4 Develop the scheduling logic",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_dak_authoring.md"
+    },
+    {
+      "file": "l2_templates.md",
+      "section": "Scheduling logic template",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_templates.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l2",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

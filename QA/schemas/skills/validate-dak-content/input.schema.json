@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/QA/schemas/skills/validate-dak-content/input.schema.json",
+  "title": "Validate DAK content — input",
+  "description": "Input contract for the validate-dak-content skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "type": "object",
+  "required": [
+    "l2DataDictionary",
+    "l2BusinessProcesses"
+  ],
+  "properties": {
+    "sourceGuideline": {
+      "type": "string",
+      "description": "Reference to the WHO L1 guideline being adapted (same field as smart-base l2-dak-authoring)."
+    },
+    "existingContent": {
+      "type": "string",
+      "description": "Path to existing content being iterated on (if any)."
+    },
+    "sprintNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Current sprint/iteration number."
+    },
+    "l2DataDictionary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 5: core data dictionary (spreadsheet per template v2.1).",
+      "minItems": 1
+    },
+    "l2BusinessProcesses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 4: overview + per-process BPMN 2.0 files.",
+      "minItems": 1
+    },
+    "l2Personas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 2: generic personas."
+    },
+    "l2UserScenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 3: user scenario narratives."
+    },
+    "l2DecisionLogic": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 6: decision tables (DMN + spreadsheet)."
+    },
+    "l2SchedulingLogic": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 7: scheduling tables (DMN + spreadsheet)."
+    },
+    "l2Indicators": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 8: indicators and performance metrics (spreadsheet)."
+    },
+    "l2FunctionalRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 9a: functional requirements (spreadsheet)."
+    },
+    "l2NonFunctionalRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 9a: non-functional requirements (spreadsheet)."
+    },
+    "l2HealthInterventions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 1: health interventions, recommendations and DHIs (markdown/spreadsheet)."
+    },
+    "l2TestScenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 9b: test scenarios and test data descriptors."
+    },
+    "l1Guidelines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "WHO L1 narrative guidelines, operational handbooks and other normative sources (citations or file paths)."
+    },
+    "l2StreamlineReport": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "Cross-component streamlining findings (SOP 2.1.6)."
+    }
+  },
+  "definitions": {
+    "artifactRef": {
+      "title": "Artifact reference",
+      "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Repository-relative path, URL or canonical."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "bpmn",
+            "dmn",
+            "xlsx",
+            "csv",
+            "markdown",
+            "pdf",
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "url",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version or commit of the referenced content, when known."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

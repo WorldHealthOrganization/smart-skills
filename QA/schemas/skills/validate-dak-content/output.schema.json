@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/QA/schemas/skills/validate-dak-content/output.schema.json",
+  "title": "Validate DAK content — output",
+  "description": "Output contract for a QA skill: an overall result plus findings, each assigned to the skill that owns the fix.",
+  "type": "object",
+  "required": [
+    "result",
+    "issues"
+  ],
+  "properties": {
+    "result": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "skip"
+      ],
+      "description": "`skip` when a required tool is unavailable: never reported as pass."
+    },
+    "report": {
+      "$ref": "#/definitions/artifactRef",
+      "description": "DAK validation report (schema, L1 accuracy, cross-component consistency, L3 readiness)."
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/validationIssue"
+      }
+    },
+    "tooling": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-produces": [
+    "qa.dak-validation-report"
+  ],
+  "definitions": {
+    "artifactRef": {
+      "title": "Artifact reference",
+      "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Repository-relative path, URL or canonical."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "bpmn",
+            "dmn",
+            "xlsx",
+            "csv",
+            "markdown",
+            "pdf",
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "url",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version or commit of the referenced content, when known."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "validationIssue": {
+      "title": "Validation issue",
+      "description": "One finding. Same shape as the inline validationIssues items of smart-base l2-dak-authoring output, plus optional fields. Defined in smart-skills schemas/common/validation-issue.schema.json and copied inline; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string",
+          "description": "The DoD item or check that raised it."
+        },
+        "owner": {
+          "type": "string",
+          "description": "smart-skills skill id expected to fix it."
+        },
+        "l1Citation": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

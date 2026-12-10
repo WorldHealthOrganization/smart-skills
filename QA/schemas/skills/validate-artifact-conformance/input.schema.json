@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/QA/schemas/skills/validate-artifact-conformance/input.schema.json",
+  "title": "Validate artifact conformance — input",
+  "description": "Input contract for the validate-artifact-conformance skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "type": "object",
+  "required": [
+    "igRepository"
+  ],
+  "properties": {
+    "existingContent": {
+      "type": "string",
+      "description": "Path to existing content being iterated on (if any)."
+    },
+    "sprintNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Current sprint/iteration number."
+    },
+    "igRepository": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "The IG repository: sushi-config.yaml, index.config.json (contentTypes.dak) and input/ folders.",
+      "minItems": 1
+    },
+    "qaIgQaReport": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "Triaged IG Publisher QA report."
+    }
+  },
+  "definitions": {
+    "artifactRef": {
+      "title": "Artifact reference",
+      "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Repository-relative path, URL or canonical."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "bpmn",
+            "dmn",
+            "xlsx",
+            "csv",
+            "markdown",
+            "pdf",
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "url",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version or commit of the referenced content, when known."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

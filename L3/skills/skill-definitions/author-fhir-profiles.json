@@ -1,0 +1,56 @@
+{
+  "id": "author-fhir-profiles",
+  "name": "Author FHIR profiles and extensions",
+  "description": "Create the profiles, extensions and constraints needed so that every data element that is exchanged, or used in a decision, workflow or indicator, maps onto base FHIR resources.",
+  "package": "smart-l3-artefacts",
+  "layer": "L3",
+  "status": "stub",
+  "dakComponent": null,
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorFHIRProfiles",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": null,
+  "namedBy": [
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "Task_MapL2"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:l3-fhir-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-dak-authoring",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l3.logical-models",
+    "ig.repository"
+  ],
+  "consumesOptional": [
+    "commons.profiles",
+    "l3.valuesets",
+    "l3.dependencies"
+  ],
+  "produces": [
+    "l3.profiles"
+  ],
+  "sopRefs": [
+    {
+      "file": "l3_profiles.md",
+      "section": "Profiles",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l3_profiles.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l3",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

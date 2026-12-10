@@ -1,0 +1,240 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/L3/schemas/skills/author-code-systems/output.schema.json",
+  "title": "Author code systems — output",
+  "description": "Output contract for an L3 artefact skill: the artifacts written, which L2 items they cover, and the issues found.",
+  "type": "object",
+  "required": [
+    "artifacts",
+    "status",
+    "coverage"
+  ],
+  "properties": {
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/l3Artifact"
+      },
+      "description": "CodeSystems (input/fsh/codesystems)."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "ready-for-review",
+        "approved"
+      ]
+    },
+    "coverage": {
+      "$ref": "#/definitions/coverage"
+    },
+    "validationIssues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/validationIssue"
+      }
+    },
+    "stagingLinks": {
+      "$ref": "#/definitions/stagingLinks"
+    }
+  },
+  "x-produces": [
+    "l3.codesystems"
+  ],
+  "definitions": {
+    "coverage": {
+      "title": "Coverage",
+      "description": "Which L2 items an L3 skill realised and which it did not, so the DoD items that start \"every …\" can be checked. Defined in smart-skills schemas/common/coverage.schema.json and copied inline; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "covered",
+        "uncovered"
+      ],
+      "properties": {
+        "covered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncovered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "l3Artifact": {
+      "title": "L3 artifact",
+      "description": "One L3 asset the authoring wrote. Defined in smart-skills schemas/common/l3-artifact.schema.json and copied inline wherever it is passed on; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "path",
+        "type"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "markdown"
+          ]
+        },
+        "resourceType": {
+          "type": "string",
+          "description": "FHIR resource type, when the artifact is a resource."
+        },
+        "canonical": {
+          "type": "string",
+          "format": "uri"
+        },
+        "conformsTo": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "Profiles the artifact claims (CRMI, CPG, SDC, CQFM, SG…)."
+        },
+        "l2Sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the L2 items this artifact realises (data element, decision table, indicator, requirement, persona, activity)."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "stagingLinks": {
+      "title": "Staging links",
+      "description": "The staging preview of the work a request for feedback is about: one deep link per changed page (the page and the anchor where the change sits) with the same page on main as `before`. Mirrors StagingComparison in schemas/staging.ts. The rule is skills/authoring/content-lifecycle/feedback-deep-links.md. Copied inline as `definitions.stagingLinks` into every skill contract that carries it; schemas/staging.test.ts fails when a copy drifts.",
+      "type": "object",
+      "required": [
+        "branch",
+        "slug",
+        "branchUrl",
+        "mainBaseUrl",
+        "stagingBaseUrl",
+        "pages"
+      ],
+      "properties": {
+        "branch": {
+          "type": "string",
+          "description": "Feature branch name."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Branch slug used in the staging URL path."
+        },
+        "branchUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pr": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mainBaseUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "stagingBaseUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pages": {
+          "type": "array",
+          "description": "One entry per changed page, deep-linked; from the change's rendered-impact list, never chosen by judgement.",
+          "items": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "before": {
+                "type": "string",
+                "format": "uri",
+                "description": "Same page on main; absent for a new page."
+              },
+              "after": {
+                "type": "string",
+                "format": "uri",
+                "description": "The page on the staging preview, with the anchor where the change sits; absent for a deleted page."
+              },
+              "summary": {
+                "type": "string",
+                "description": "What to look at on this page."
+              }
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What could not be linked, said rather than hidden: no preview yet (and when it will exist), no page list computed, or a changed page the publish ref does not hold."
+        }
+      },
+      "$comment": "Copy of cat-harness schemas/staging-comparison.schema.json; cat-harness schemas/staging.test.ts fails when a copy drifts."
+    },
+    "validationIssue": {
+      "title": "Validation issue",
+      "description": "One finding. Same shape as the inline validationIssues items of smart-base l2-dak-authoring output, plus optional fields. Defined in smart-skills schemas/common/validation-issue.schema.json and copied inline; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string",
+          "description": "The DoD item or check that raised it."
+        },
+        "owner": {
+          "type": "string",
+          "description": "smart-skills skill id expected to fix it."
+        },
+        "l1Citation": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

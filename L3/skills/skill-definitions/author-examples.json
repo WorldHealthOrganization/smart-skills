@@ -1,0 +1,56 @@
+{
+  "id": "author-examples",
+  "name": "Author example instances",
+  "description": "Create conformant example instances (Patient, Observation, …) for every definitional artifact, so the specification can be checked with the available tools.",
+  "package": "smart-l3-artefacts",
+  "layer": "L3",
+  "status": "stub",
+  "dakComponent": null,
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorExamples",
+  "sgauthoringProposed": true,
+  "dakLogicalModel": null,
+  "namedBy": [
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "Task_MapL2"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:l3-fhir-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-dak-authoring",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l3.profiles"
+  ],
+  "consumesOptional": [
+    "l3.example-scenarios",
+    "l3.logical-models",
+    "l3.questionnaires",
+    "l3.dependencies"
+  ],
+  "produces": [
+    "l3.examples"
+  ],
+  "sopRefs": [
+    {
+      "file": "l3_examples.md",
+      "section": "Examples",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l3_examples.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l3",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

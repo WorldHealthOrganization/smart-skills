@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/schemas/common/validation-issue.schema.json",
+  "x-definition": "validationIssue",
+  "x-origin": "smart-skills. Skill contracts copy it inline under definitions.validationIssue; scripts/validate_repo.py checks the copies match.",
+  "title": "Validation issue",
+  "description": "One finding. Same shape as the inline validationIssues items of smart-base l2-dak-authoring output, plus optional fields. Defined in smart-skills schemas/common/validation-issue.schema.json and copied inline; scripts/validate_repo.py checks the copies match.",
+  "type": "object",
+  "properties": {
+    "severity": {
+      "type": "string",
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "rule": {
+      "type": "string",
+      "description": "The DoD item or check that raised it."
+    },
+    "owner": {
+      "type": "string",
+      "description": "smart-skills skill id expected to fix it."
+    },
+    "l1Citation": {
+      "type": "string"
+    }
+  }
+}

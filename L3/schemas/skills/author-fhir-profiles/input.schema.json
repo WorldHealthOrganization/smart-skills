@@ -1,0 +1,219 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/L3/schemas/skills/author-fhir-profiles/input.schema.json",
+  "title": "Author FHIR profiles and extensions — input",
+  "description": "Input contract for the author-fhir-profiles skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "type": "object",
+  "required": [
+    "l3LogicalModels",
+    "igRepository"
+  ],
+  "properties": {
+    "existingContent": {
+      "type": "string",
+      "description": "Path to existing content being iterated on (if any)."
+    },
+    "sprintNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Current sprint/iteration number."
+    },
+    "l3LogicalModels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "FHIR logical models (input/fsh/models).",
+      "minItems": 1
+    },
+    "igRepository": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "The IG repository: sushi-config.yaml, index.config.json (contentTypes.dak) and input/ folders.",
+      "minItems": 1
+    },
+    "commonsProfiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "Common profiles and extensions from IG dependencies (e.g. SMART base, commons clinical encounter)."
+    },
+    "l3Valuesets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "ValueSets (input/fsh/valuesets)."
+    },
+    "l3Dependencies": {
+      "$ref": "#/definitions/dependencyChoice",
+      "description": "smart-base l3-dependency-choice output: the IG packages the L3 build depends on."
+    }
+  },
+  "definitions": {
+    "artifactRef": {
+      "title": "Artifact reference",
+      "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Repository-relative path, URL or canonical."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "bpmn",
+            "dmn",
+            "xlsx",
+            "csv",
+            "markdown",
+            "pdf",
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "url",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version or commit of the referenced content, when known."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "dependencyChoice": {
+      "title": "Dependency choice",
+      "description": "The output of a dependency-choice stage (3 at L2, 5 at L3): one row per candidate, rejected ones included, the gaps, and the question put to the adjudicator. Defined by the l2-dependency-choice output contract and copied inline wherever it is passed on; the stage chain check compares the copies.",
+      "type": "object",
+      "required": [
+        "level",
+        "rows"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "L2",
+            "L3"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/dependencyRow"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Candidates missing packageId, version or uri (DependsOnGap), each with what is missing."
+        },
+        "comparison": {
+          "type": "string",
+          "description": "Path of the decision-comparison table."
+        },
+        "decisionRequest": {
+          "type": "string",
+          "description": "Path or URL of the DecisionRequest (cat-harness schemas/decision-request.ts) the adjudicator answers. Under the QA rule the agent has already gone on with its recommendation."
+        }
+      }
+    },
+    "dependencyRow": {
+      "title": "Dependency decision row",
+      "description": "One candidate and the decision about it. Only decision, reason and toolchain are new; the rest is cat-harness DependsOnRecord and smart-base KG evidence. Once adjudicated, a reuse, adapt or extend row becomes an ordinary dependency: the DAK's own reference at L2, a sushi-config.yaml dependencies entry at L3. Defined by the l2-dependency-choice output contract and copied inline wherever it is passed on; the stage chain check compares the copies.",
+      "type": "object",
+      "required": [
+        "packageId",
+        "version",
+        "uri",
+        "decision",
+        "evidence"
+      ],
+      "properties": {
+        "packageId": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publisher": {
+          "type": "string",
+          "description": "WHO, or the adapting jurisdiction."
+        },
+        "upstream": {
+          "type": "string",
+          "description": "For a jurisdiction's adaptation: the packageId of the WHO original, recorded as its upstream."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The KG node ids that point at the candidate: L1 nodes at L2; L1 nodes and L2 assets at L3 (smart-base KG evidence)."
+        },
+        "decision": {
+          "type": "string",
+          "description": "reuse: unchanged. adapt: fork and change. extend: depend and add. reject: not used.",
+          "enum": [
+            "reuse",
+            "adapt",
+            "extend",
+            "reject"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "description": "One sentence; required for reject (stated here rather than as if/then, which the conformance reader does not take)."
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "decision"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "A DAK component at L2 (personas, business-processes, ...); a profile, value set or library canonical at L3."
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "reuse",
+                  "adapt",
+                  "extend",
+                  "not-used"
+                ]
+              },
+              "toolchain": {
+                "type": "string",
+                "description": "For a component reused, adapted or extended: how the candidate produces it, so stages 4 and 6 produce it the same way. A Tool id from bun run cat check:tools, or a script in the candidate's own repository (its source spreadsheet, converter, CQL refresh, test format), found by the search in smart-base-tools section Adapting a DAK. none only after that search came back empty, naming where it looked; the new tool is then a Tool node, never a script in the adaptation repository."
+              }
+            }
+          },
+          "description": "What is taken from the candidate, piece by piece."
+        }
+      }
+    }
+  }
+}

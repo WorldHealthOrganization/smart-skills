@@ -1,0 +1,24 @@
+{
+  "name": "smart-l3-artefacts",
+  "version": "0.1.0",
+  "status": "scaffold",
+  "description": "One skill per L3 artefact type, used in `dak-l3-ig.bpmn` Task_MapL2 to turn the DAK into FHIR source for fhir-harness's L3 pipeline.",
+  "skills": [
+    "author-actor-definitions",
+    "author-code-systems",
+    "author-concept-maps",
+    "author-cql",
+    "author-example-scenarios",
+    "author-examples",
+    "author-fhir-profiles",
+    "author-fhir-requirements",
+    "author-logical-models",
+    "author-measures",
+    "author-plan-definitions",
+    "author-questionnaires",
+    "author-structure-maps",
+    "author-test-cases",
+    "author-value-sets",
+    "map-concepts"
+  ]
+}

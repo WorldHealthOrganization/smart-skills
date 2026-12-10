@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/L2/schemas/skills/author-scheduling-logic/input.schema.json",
+  "title": "Author scheduling logic (DAK component 7) — input",
+  "description": "Input contract for the author-scheduling-logic skill. Properties named after artifact types in process/process-map.json (consumes).",
+  "type": "object",
+  "required": [
+    "l2BusinessProcesses",
+    "l2DataDictionary",
+    "l1Guidelines"
+  ],
+  "properties": {
+    "sourceGuideline": {
+      "type": "string",
+      "description": "Reference to the WHO L1 guideline being adapted (same field as smart-base l2-dak-authoring)."
+    },
+    "dakComponent": {
+      "type": "string",
+      "const": "scheduling-logic",
+      "description": "The l2-dak-authoring dakComponent value this skill handles."
+    },
+    "existingContent": {
+      "type": "string",
+      "description": "Path to existing content being iterated on (if any)."
+    },
+    "sprintNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Current sprint/iteration number."
+    },
+    "l2BusinessProcesses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 4: overview + per-process BPMN 2.0 files.",
+      "minItems": 1
+    },
+    "l2DataDictionary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "DAK component 5: core data dictionary (spreadsheet per template v2.1).",
+      "minItems": 1
+    },
+    "l1Guidelines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "WHO L1 narrative guidelines, operational handbooks and other normative sources (citations or file paths).",
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "artifactRef": {
+      "title": "Artifact reference",
+      "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Repository-relative path, URL or canonical."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "bpmn",
+            "dmn",
+            "xlsx",
+            "csv",
+            "markdown",
+            "pdf",
+            "fsh",
+            "json",
+            "xml",
+            "cql",
+            "map",
+            "url",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Version or commit of the referenced content, when known."
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

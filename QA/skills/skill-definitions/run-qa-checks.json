@@ -1,0 +1,52 @@
+{
+  "id": "run-qa-checks",
+  "name": "Run IG Publisher QA checks",
+  "description": "Run SUSHI and the IG Publisher, read qa.html / qa.json, and sort the errors and warnings by owning skill.",
+  "package": "smart-qa",
+  "layer": "QA",
+  "status": "stub",
+  "dakComponent": null,
+  "sgauthoringCode": "SGAuthoring.Skills.RunQAChecks",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": null,
+  "namedBy": [
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "CallActivity_L3Fhir"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:l3-fhir-authoring",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "ig.repository"
+  ],
+  "consumesOptional": [],
+  "produces": [
+    "qa.ig-qa-report"
+  ],
+  "sopRefs": [
+    {
+      "file": "qa_check.md",
+      "section": "QA check",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/qa_check.md"
+    },
+    {
+      "file": "validating_ig.md",
+      "section": "Verify conformance with QA rules",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/validating_ig.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "qa",
+    "qa"
+  ],
+  "lifecycleStages": [
+    "validate"
+  ]
+}

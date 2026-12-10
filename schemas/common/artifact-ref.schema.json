@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/schemas/common/artifact-ref.schema.json",
+  "x-definition": "artifactRef",
+  "x-origin": "smart-skills. Skill contracts copy it inline under definitions.artifactRef; scripts/validate_repo.py checks the copies match.",
+  "title": "Artifact reference",
+  "description": "A pointer to an input file or resource: a path relative to the DAK/IG repository root, or a URL or canonical. Defined in smart-skills schemas/common/artifact-ref.schema.json and copied inline into each skill contract that uses it; scripts/validate_repo.py checks the copies match.",
+  "type": "object",
+  "required": [
+    "ref"
+  ],
+  "properties": {
+    "ref": {
+      "type": "string",
+      "description": "Repository-relative path, URL or canonical."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "bpmn",
+        "dmn",
+        "xlsx",
+        "csv",
+        "markdown",
+        "pdf",
+        "fsh",
+        "json",
+        "xml",
+        "cql",
+        "map",
+        "url",
+        "other"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "description": "Version or commit of the referenced content, when known."
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}

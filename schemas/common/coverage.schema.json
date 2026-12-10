@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/WorldHealthOrganization/smart-skills/schemas/common/coverage.schema.json",
+  "x-definition": "coverage",
+  "x-origin": "smart-skills. Skill contracts copy it inline under definitions.coverage; scripts/validate_repo.py checks the copies match.",
+  "title": "Coverage",
+  "description": "Which L2 items an L3 skill realised and which it did not, so the DoD items that start \"every …\" can be checked. Defined in smart-skills schemas/common/coverage.schema.json and copied inline; scripts/validate_repo.py checks the copies match.",
+  "type": "object",
+  "required": [
+    "covered",
+    "uncovered"
+  ],
+  "properties": {
+    "covered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncovered": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

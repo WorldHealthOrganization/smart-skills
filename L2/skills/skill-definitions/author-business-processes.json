@@ -1,0 +1,70 @@
+{
+  "id": "author-business-processes",
+  "name": "Author generic business processes and workflows (DAK component 4)",
+  "description": "Draw the overview of key business processes and one BPMN 2.0 workflow per process, with annotations, generic enough to hold across settings.",
+  "package": "smart-l2-components",
+  "layer": "L2",
+  "status": "stub",
+  "dakComponent": "business-processes",
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorBusinessProcesses",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": "BusinessProcessWorkflow",
+  "namedBy": [
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_Bpmn"
+    },
+    {
+      "process": "Process_L2ComponentEditReview",
+      "bpmn": "smart-base/L2/collab/processes/l2-component-edit-review.bpmn",
+      "task": "Task_Edit"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:bpmn-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-component-edit-review",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l2.personas",
+    "l2.user-scenarios"
+  ],
+  "consumesOptional": [
+    "l1.guidelines",
+    "l2.dependencies"
+  ],
+  "produces": [
+    "l2.business-processes"
+  ],
+  "sopRefs": [
+    {
+      "file": "l2_dak_authoring.md",
+      "section": "2.1.4 Identify key business processes",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_dak_authoring.md"
+    },
+    {
+      "file": "l2_dak_authoring.md",
+      "section": "2.1.5.1 Draft generic business process workflow",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_dak_authoring.md"
+    },
+    {
+      "file": "l2_templates.md",
+      "section": "BPMN tooling",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_templates.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l2",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

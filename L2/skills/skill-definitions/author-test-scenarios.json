@@ -1,0 +1,48 @@
+{
+  "id": "author-test-scenarios",
+  "name": "Author test scenarios (DAK component 9b)",
+  "description": "Write high-level test scenarios, with test data or test-data descriptors, that check a system behaves as the DAK's artifacts say.",
+  "package": "smart-l2-components",
+  "layer": "L2",
+  "status": "stub",
+  "dakComponent": null,
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorTestScenarios",
+  "sgauthoringProposed": true,
+  "dakLogicalModel": "TestScenario",
+  "namedBy": [
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": null
+    }
+  ],
+  "dependsOn": [],
+  "consumes": [
+    "l2.personas",
+    "l2.functional-requirements",
+    "l2.decision-logic"
+  ],
+  "consumesOptional": [
+    "l2.business-processes",
+    "l2.indicators",
+    "l2.scheduling-logic"
+  ],
+  "produces": [
+    "l2.test-scenarios"
+  ],
+  "sopRefs": [
+    {
+      "file": "l2_dak_authoring.md",
+      "section": "DAK components, 9. Test scenarios",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_dak_authoring.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l2",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

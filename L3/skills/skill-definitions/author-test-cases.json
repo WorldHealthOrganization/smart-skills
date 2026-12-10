@@ -1,0 +1,57 @@
+{
+  "id": "author-test-cases",
+  "name": "Author test cases",
+  "description": "Create TestPlans, TestScripts and test data that check the decision logic, the measures and the CQL against expected results.",
+  "package": "smart-l3-artefacts",
+  "layer": "L3",
+  "status": "stub",
+  "dakComponent": null,
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorTestCases",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": null,
+  "namedBy": [
+    {
+      "process": "Process_DakL3Ig",
+      "bpmn": "smart-base/L3/collab/processes/dak-l3-ig.bpmn",
+      "task": "Task_MapL2"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:l3-fhir-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-dak-authoring",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l3.cql",
+    "l3.plan-definitions"
+  ],
+  "consumesOptional": [
+    "l2.test-scenarios",
+    "l3.measures",
+    "l3.examples",
+    "l3.dependencies"
+  ],
+  "produces": [
+    "l3.test-cases"
+  ],
+  "sopRefs": [
+    {
+      "file": "l3_testing.md",
+      "section": "Testing",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l3_testing.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l3",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}

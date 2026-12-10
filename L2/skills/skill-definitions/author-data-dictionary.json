@@ -1,0 +1,65 @@
+{
+  "id": "author-data-dictionary",
+  "name": "Author core data elements / data dictionary (DAK component 5)",
+  "description": "Define the data elements needed at each workflow activity, with data types, value lists and terminology mappings, following the core data dictionary template.",
+  "package": "smart-l2-components",
+  "layer": "L2",
+  "status": "stub",
+  "dakComponent": "data-dictionary",
+  "sgauthoringCode": "SGAuthoring.Skills.AuthorDataDictionary",
+  "sgauthoringProposed": false,
+  "dakLogicalModel": "CoreDataElement",
+  "namedBy": [
+    {
+      "process": "Process_L2Dak",
+      "bpmn": "smart-base/L2/collab/processes/l2-dak-authoring.bpmn",
+      "task": "Task_DataDict"
+    },
+    {
+      "process": "Process_L2ComponentEditReview",
+      "bpmn": "smart-base/L2/collab/processes/l2-component-edit-review.bpmn",
+      "task": "Task_Edit"
+    }
+  ],
+  "dependsOn": [
+    {
+      "ref": "skill:l2-dak-authoring",
+      "kind": "smart-base-skill"
+    },
+    {
+      "ref": "skill:l2-component-edit-review",
+      "kind": "smart-base-skill"
+    }
+  ],
+  "consumes": [
+    "l2.business-processes"
+  ],
+  "consumesOptional": [
+    "l1.guidelines",
+    "l2.dependencies",
+    "commons.element-definitions"
+  ],
+  "produces": [
+    "l2.data-dictionary"
+  ],
+  "sopRefs": [
+    {
+      "file": "l2_dak_authoring.md",
+      "section": "2.1.5.2 Define the core data elements",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_dak_authoring.md"
+    },
+    {
+      "file": "l2_templates.md",
+      "section": "Core data dictionary template",
+      "url": "https://github.com/WorldHealthOrganization/smart-ig-starter-kit/blob/main/input/pagecontent/l2_templates.md"
+    }
+  ],
+  "tags": [
+    "smart-guidelines",
+    "l2",
+    "authoring"
+  ],
+  "lifecycleStages": [
+    "author"
+  ]
+}
