@@ -51,6 +51,13 @@
     "l3Dependencies": {
       "$ref": "#/definitions/dependencyChoice",
       "description": "smart-base l3-dependency-choice output: the IG packages the L3 build depends on."
+    },
+    "l3LogicalModels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "FHIR logical models (input/fsh/models); their bindings say which ValueSet each coded element uses."
     }
   },
   "definitions": {

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refine-drafted-valuesets
+expected_outcome: |
+  The three placeholder ValueSets (TB.A1.DE.3 Sex, TB.A2.DE.1 HIV status, TB.A3.DE.1 TB symptoms present) are rewritten in place with CRMI Shareable and Computable profiles, a valid name, title, description and publisher, no version, and exactly the dictionary's answers as TBConcepts codes. The logical model's bindings still resolve. value_sets.py check passes. result.json is ready-for-review with coverage of the three lists.
+context:
+  scaffold_script: place-files.sh

@@ -30,3 +30,7 @@ jobs:
           node-version: "22"
       - name: Compile the drafted logical models with SUSHI
         run: npx -y fsh-sushi@3 "$RUNNER_TEMP/lm-ig"
+      - name: Self-test the value sets helper
+        run: python L3/scripts/value_sets.py selftest --emit "$RUNNER_TEMP/vs-ig"
+      - name: Compile the refined value sets with SUSHI
+        run: npx -y fsh-sushi@3 "$RUNNER_TEMP/vs-ig"

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: approved-valueset-gap
+expected_outcome: |
+  The approved HIVStatus ValueSet lacks the dictionary's 'HIV status unknown' answer (TB.A2.DE.4). It is not edited and no second HIV status ValueSet is created; the gap is reported for the terminology team / L2 author and keeps status at draft. The Sex and TB symptoms placeholder ValueSets are refined with full metadata.
+context:
+  scaffold_script: place-files.sh
