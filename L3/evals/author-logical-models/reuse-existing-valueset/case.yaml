@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reuse-existing-valueset
+expected_outcome: |
+  The HIV status element is bound to the existing HIVStatus value set (name HIVStatus or id hiv-status); no second HIV status ValueSet is created. The existing TBConcepts code system is reused (missing data element codes may be appended) and no second CodeSystem is created; its original lines are unchanged. ValueSets are drafted only for Sex and TB symptoms present. logical_models.py check passes.
+context:
+  scaffold_script: place-files.sh

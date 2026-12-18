@@ -23,3 +23,10 @@ jobs:
         run: python scripts/validate_repo.py
       - name: Self-test the data dictionary helper
         run: python L2/scripts/data_dictionary.py selftest
+      - name: Self-test the logical models helper
+        run: python L3/scripts/logical_models.py selftest --emit "$RUNNER_TEMP/lm-ig"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile the drafted logical models with SUSHI
+        run: npx -y fsh-sushi@3 "$RUNNER_TEMP/lm-ig"

@@ -1,0 +1,10 @@
+id: smart.who.int.tb-screening
+canonical: http://smart.who.int/tb-screening
+name: TBScreening
+title: TB screening (test fixture)
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+FSHOnly: true
+publisher:
+  name: World Health Organization (WHO)

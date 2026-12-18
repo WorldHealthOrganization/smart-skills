@@ -146,9 +146,10 @@ Content review/approval, project management and L1 review are out of scope for t
 pip install -r scripts/requirements.txt
 python scripts/validate_repo.py
 python L2/scripts/data_dictionary.py selftest
+python L3/scripts/logical_models.py selftest
 ```
 
-GitHub Actions runs these three commands on every push and pull request (`.github/workflows/validate.yml`).
+GitHub Actions runs these on every push and pull request (`.github/workflows/validate.yml`). It also compiles the logical models that the L3 self-test drafts with SUSHI (`npx fsh-sushi@3`), so the FSH the helper writes is known to build.
 
 The script checks:
 - the frontmatter (valid YAML with the required `metadata`) and the package manifests;
@@ -166,7 +167,7 @@ Use `--offline` to skip the smart-base checks, `--smart-base PATH` to use a loca
 1. Read the SOP section(s) under **Sources** in the skill file.
 2. Replace `## Steps` with the procedure, written for an agent: explain why each step matters, and name the tools (SUSHI, IG Publisher, smart-base extractors).
 3. Keep the input and output contracts as they are, or change them along with every skill that consumes the same artifact type.
-4. Add test cases under `<Layer>/evals/<skill-id>/`, then set `metadata.status` to `draft` in its frontmatter. [`author-data-dictionary`](L2/skills/smart-l2-components/author-data-dictionary.md), with its helper [`L2/scripts/data_dictionary.py`](L2/scripts/data_dictionary.py) and [test cases](L2/evals/author-data-dictionary/), is the worked example.
+4. Add test cases under `<Layer>/evals/<skill-id>/`, then set `metadata.status` to `draft` in its frontmatter. [`author-data-dictionary`](L2/skills/smart-l2-components/author-data-dictionary.md), with its helper [`L2/scripts/data_dictionary.py`](L2/scripts/data_dictionary.py) and [test cases](L2/evals/author-data-dictionary/), is the worked example for L2. [`author-logical-models`](L3/skills/smart-l3-artefacts/author-logical-models.md), with [`L3/scripts/logical_models.py`](L3/scripts/logical_models.py) and [test cases](L3/evals/author-logical-models/), is the one for L3: its script drafts the mechanical part from the L2 output and checks the result, and the skill covers the judgement.
 
 ## Upstream
 
@@ -183,3 +184,4 @@ Open questions:
 1. L3 skills hand their output to fhir-harness's `l3-fhir-authoring` (`Process_L3Fhir`). Its source-model input contract hasn't been checked yet.
 2. Should `health-interventions` and `test-scenarios` be proposed as new `dakComponent` values, and AuthorHealthInterventions, AuthorTestScenarios and AuthorExamples as new SGAuthoring codes?
 3. Component 1 overlaps with smart-base `dak-l1-library` (`Task_L1Library`).
+4. Which code system should a logical model's data element codes use? smart-base's `SGLogicalModel` profile requires a `code[smart]` slice fixed to `http://who.smart.codes/smart`, `dd_extractor.py` puts the dictionary's codes in a CodeSystem called `DAK`, and `author-logical-models` drafts a `<DOMAIN>Concepts` CodeSystem in the IG (the name its `--codesystem` option changes). Until this is settled the drafted models claim CRMI Shareable StructureDefinition but not `SGLogicalModel`.

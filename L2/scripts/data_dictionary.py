@@ -232,6 +232,40 @@ def check(path, bpmn=()):
     return issues
 
 
+# ------------------------------------------------------------------ read
+def read_rows(path):
+    """Data rows of every data sheet, for tools that build on the dictionary (e.g. L3 logical models).
+
+    Returns (tabs, rows): tabs maps each data sheet name to its COVER description (or ""), in
+    workbook order; rows is a list of dicts keyed by normalised header, plus "_sheet" and "_row".
+    Section-heading rows (no Data element ID and no Data type) are skipped.
+    """
+    warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    desc = {}
+    if "COVER" in wb.sheetnames:
+        for r in wb["COVER"].iter_rows(values_only=True):
+            cells = [str(c).strip() if c is not None else "" for c in (r or ())]
+            for j, c in enumerate(cells[:-1]):
+                if c in wb.sheetnames and cells[j + 1]:
+                    desc.setdefault(c, cells[j + 1])
+    tabs, out = {}, []
+    for ws in wb.worksheets:
+        rows = list(ws.iter_rows(values_only=True))
+        hdr_i = next((i for i, r in enumerate(rows[:3]) if r and {COL["Data element ID"], COL["Data element label"]} <= {norm(c) for c in r}), None)
+        if hdr_i is None:
+            continue
+        tabs[ws.title] = desc.get(ws.title, "")
+        hdr = [norm(c) for c in rows[hdr_i]]
+        for n, r in enumerate(rows[hdr_i + 1:], start=hdr_i + 2):
+            d = {h: (str(v).strip() if v is not None else "") for h, v in zip(hdr, r or ()) if h}
+            if not d.get(COL["Data element ID"]) and not d.get(COL["Data type"]):
+                continue
+            d["_sheet"], d["_row"] = ws.title, n
+            out.append(d)
+    return tabs, out
+
+
 # ------------------------------------------------------------------ selftest
 def _fill(path, rows_by_sheet):
     wb = openpyxl.load_workbook(path)

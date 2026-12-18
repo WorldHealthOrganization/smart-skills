@@ -44,6 +44,20 @@
     "l3Dependencies": {
       "$ref": "#/definitions/dependencyChoice",
       "description": "smart-base l3-dependency-choice output: the IG packages the L3 build depends on."
+    },
+    "l3Codesystems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "CodeSystems already authored for this IG (e.g. the <DOMAIN>Concepts CodeSystem); reused instead of drafted."
+    },
+    "l3Valuesets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifactRef"
+      },
+      "description": "ValueSets already authored for this IG; list elements bind to these instead of drafting new ones."
     }
   },
   "definitions": {

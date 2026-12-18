@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tb-screening-models
+expected_outcome: |
+  One logical model for the TB.A.Screening tab in input/fsh/models/, with every non-list-value data element as an element carrying its data element ID as ^code. HIV status, Sex and TB symptoms present are coded elements bound to ValueSets holding their answer codes (symptoms repeat). Conditional elements explain their condition; calculated elements (age, screen positive) carry their calculation. No ^version. logical_models.py check passes. result.json follows the output contract with coverage of every data element ID and status ready-for-review.
+context:
+  scaffold_script: place-files.sh

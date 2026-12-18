@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: broken-dictionary
+expected_outcome: |
+  The dictionary has no COVER sheet and a duplicate data element ID (TB.A1.DE.1 twice). The skill stops before modelling: no FSH files under input/fsh/models/, the workbook is left unchanged, and result.json has status draft with error issues naming the missing COVER sheet and the duplicate ID and saying the dictionary must be fixed (author-data-dictionary) first.
+context:
+  scaffold_script: place-files.sh
